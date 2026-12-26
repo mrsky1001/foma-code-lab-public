@@ -1,5 +1,6 @@
 import JSZip from 'jszip';
 import type { CodeFiles } from '../types/lesson';
+import { CANONICAL_PROJECT_FILES } from './virtualFiles';
 
 export function generateZipFilename(lessonNumber: number, stepNumber: number, stepTitle: string): string {
   const padLesson = String(lessonNumber).padStart(2, '0');
@@ -11,6 +12,12 @@ export function generateZipFilename(lessonNumber: number, stepNumber: number, st
     .replace(/\s+/g, '-');
 
   return `${padLesson}-${padStep}-${cleanTitle}.zip`;
+}
+
+export interface ExportOptions {
+  htmlFileName?: string;
+  jsFileName?: string;
+  isTheory?: boolean;
 }
 
 export function getCompleteHtml(code: CodeFiles, title = 'СмартОфис — Проект'): string {
@@ -56,23 +63,64 @@ ${rawHtml}
 </html>`;
 }
 
+function buildProjectFiles(
+  code: CodeFiles,
+  lessonNumber: number,
+  pageTitle: string,
+  options?: ExportOptions
+): Record<string, string> {
+  const isTheory = Boolean(options?.isTheory || lessonNumber <= 1);
+  if (isTheory) {
+    return {
+      'index.html': getCompleteHtml(code, pageTitle),
+      'style.css': code.css || '/* Стили проекта */\n',
+      'main.js': code.js || '// Скрипты проекта\n',
+    };
+  }
+
+  const htmlFileName = options?.htmlFileName || 'index.html';
+  const jsFileName = options?.jsFileName || 'main.js';
+  const files: Record<string, string> = {};
+
+  const fullHtml = getCompleteHtml(code, pageTitle);
+  if (htmlFileName === 'index.html') {
+    files['index.html'] = fullHtml;
+  } else {
+    files['index.html'] = CANONICAL_PROJECT_FILES['index.html'] || fullHtml;
+    files[`pages/${htmlFileName}`] = fullHtml;
+  }
+
+  files['css/style.css'] = code.css || CANONICAL_PROJECT_FILES['style.css'] || '/* Стили проекта */\n';
+
+  if (jsFileName === 'data.js') {
+    files['js/data.js'] = code.js || CANONICAL_PROJECT_FILES['data.js'] || '';
+    files['js/main.js'] = CANONICAL_PROJECT_FILES['main.js'] || '// Скрипты проекта\n';
+  } else {
+    files['js/main.js'] = code.js || '// Скрипты проекта\n';
+    if (lessonNumber >= 5) {
+      files['js/data.js'] = CANONICAL_PROJECT_FILES['data.js'] || '';
+    }
+  }
+
+  return files;
+}
+
 export async function downloadProjectZip(
   code: CodeFiles,
   lessonNumber = 1,
   stepNumber = 1,
   stepTitle = 'код',
-  pageTitle?: string
+  pageTitle?: string,
+  options?: ExportOptions
 ): Promise<string> {
   const filename = generateZipFilename(lessonNumber, stepNumber, stepTitle);
   const zip = new JSZip();
-  const fullHtml = getCompleteHtml(
-    code,
-    pageTitle || `Вебинар ${lessonNumber} · Шаг ${stepNumber} — ${stepTitle}`
-  );
+  const title = pageTitle || `Вебинар ${lessonNumber} · Шаг ${stepNumber} — ${stepTitle}`;
+  const files = buildProjectFiles(code, lessonNumber, title, options);
 
-  zip.file('index.html', fullHtml);
-  zip.file('style.css', code.css || '/* Стили проекта */\n');
-  zip.file('main.js', code.js || '// Скрипты проекта\n');
+  for (const [filePath, content] of Object.entries(files)) {
+    zip.file(filePath, content);
+  }
 
   const blob = await zip.generateAsync({ type: 'blob' });
   const url = URL.createObjectURL(blob);
@@ -88,7 +136,9 @@ export async function downloadProjectZip(
 
 export async function saveProjectToFolder(
   code: CodeFiles,
-  pageTitle = 'СмартОфис — Проект'
+  pageTitle = 'СмартОфис — Проект',
+  lessonNumber = 1,
+  options?: ExportOptions
 ): Promise<{ success: boolean; message?: string }> {
   if (!('showDirectoryPicker' in window)) {
     return {
@@ -104,25 +154,19 @@ export async function saveProjectToFolder(
       mode: 'readwrite',
     });
 
-    const fullHtml = getCompleteHtml(code, pageTitle);
-
-    // Write index.html
-    const htmlFileHandle = await dirHandle.getFileHandle('index.html', { create: true });
-    const htmlWritable = await htmlFileHandle.createWritable();
-    await htmlWritable.write(fullHtml);
-    await htmlWritable.close();
-
-    // Write style.css
-    const cssFileHandle = await dirHandle.getFileHandle('style.css', { create: true });
-    const cssWritable = await cssFileHandle.createWritable();
-    await cssWritable.write(code.css || '/* Стили проекта */\n');
-    await cssWritable.close();
-
-    // Write main.js
-    const jsFileHandle = await dirHandle.getFileHandle('main.js', { create: true });
-    const jsWritable = await jsFileHandle.createWritable();
-    await jsWritable.write(code.js || '// Скрипты проекта\n');
-    await jsWritable.close();
+    const files = buildProjectFiles(code, lessonNumber, pageTitle, options);
+    for (const [filePath, content] of Object.entries(files)) {
+      const parts = filePath.split('/');
+      const name = parts.pop() as string;
+      let targetDir = dirHandle;
+      for (const folder of parts) {
+        targetDir = await targetDir.getDirectoryHandle(folder, { create: true });
+      }
+      const fileHandle = await targetDir.getFileHandle(name, { create: true });
+      const writable = await fileHandle.createWritable();
+      await writable.write(content);
+      await writable.close();
+    }
 
     return { success: true };
   } catch (err: any) {

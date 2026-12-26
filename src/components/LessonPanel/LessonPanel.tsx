@@ -8,6 +8,7 @@ import type { Lesson, LessonStep } from '../../types/lesson';
 import { analyzeStepSolution } from '../../utils/codeDiff';
 import { hasCodeTask } from '../../utils/codeMatch';
 import { pluralize } from '../../utils/pluralize';
+import { getStepFileConfig } from '../../utils/virtualFiles';
 import './LessonPanel.css';
 
 // Custom dark theme that matches the app's color palette
@@ -155,16 +156,6 @@ function TheoryCodeBlock({ language, code, mode = 'dark' }: TheoryCodeBlockProps
   );
 }
 
-function getFileLabel(lang: 'html' | 'css' | 'js', htmlCode: string): string {
-  if (lang === 'css') return 'style.css';
-  if (lang === 'js') return 'main.js';
-  if (htmlCode.includes('Вход — СмартОфис') || (htmlCode.includes('form-card') && htmlCode.includes('id="login"'))) return 'login.html';
-  if (htmlCode.includes('Регистрация — СмартОфис') || htmlCode.includes('id="confirmPassword"')) return 'register.html';
-  if (htmlCode.includes('Каталог офисов') || htmlCode.includes('catalog.html')) return 'catalog.html';
-  if (htmlCode.includes('room.html') || htmlCode.includes('Детали офиса')) return 'room.html';
-  return 'index.html';
-}
-
 interface LessonPanelProps {
   lesson: Lesson;
   step: LessonStep;
@@ -198,6 +189,7 @@ interface LessonPanelProps {
 }
 
 export function LessonPanel({
+  lesson,
   step,
   stepIndex,
   totalSteps,
@@ -253,7 +245,12 @@ export function LessonPanel({
     ? fullLines.slice(fromLine - 1, toLine).join('\n')
     : (curRange.cleanCode || '');
 
-  const fileName = getFileLabel(targetLang, step.solutionCode.html);
+  const fileConfig = getStepFileConfig(lesson.id, stepIndex);
+  const fileName = targetLang === 'css'
+    ? fileConfig.cssName
+    : targetLang === 'js'
+    ? fileConfig.jsName
+    : fileConfig.htmlName;
 
   useEffect(() => {
     setSnippetCopied(false);

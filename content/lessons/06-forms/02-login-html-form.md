@@ -29,7 +29,7 @@ highlight: html
     <input type="password" id="password" class="form-control" placeholder="12345" required>
   </div>
 
-  <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Войти</button>
+  <button type="submit" class="btn btn-primary btn-block btn-submit-spaced">Войти</button>
 </form>
 ```
 
@@ -60,7 +60,7 @@ highlight: html
         <ul class="nav-list">
           <li><a href="../index.html" class="nav-link">Главная</a></li>
           <li><a href="catalog.html" class="nav-link">Каталог</a></li>
-          <li id="myBookingsNavItem" style="display: none;"><a href="my-bookings.html" class="nav-link">Мои бронирования</a></li>
+          <li id="myBookingsNavItem" class="is-hidden"><a href="my-bookings.html" class="nav-link">Мои бронирования</a></li>
           <li><a href="login.html" class="nav-link nav-btn active" id="authNavBtn">Войти</a></li>
         </ul>
       </nav>
@@ -592,6 +592,22 @@ body {
   gap: 15px;
   margin-top: auto;
 }
+
+/* Утилитные классы (без inline style) */
+.is-hidden { display: none; }
+.card-title-link { text-decoration: none; color: inherit; }
+.btn-block { width: 100%; }
+.btn-submit-spaced { margin-top: 10px; }
+.btn-lg { padding: 10px 20px; font-size: 15px; }
+.calc-note { font-size: 12px; color: #666666; }
+.empty-message-text { margin: 10px 0 20px 0; }
+.booking-title { font-size: 16px; margin-bottom: 5px; }
+.booking-meta { font-size: 13px; color: #666666; }
+.booking-summary { text-align: right; }
+.booking-price { font-size: 16px; font-weight: 700; color: #007bff; }
+.booking-status { font-size: 12px; color: #28a745; }
+.toast-hiding { opacity: 0; transform: translateY(10px); transition: opacity 0.3s ease, transform 0.3s ease; }
+.form-alert.is-visible { display: block; }
 ```
 
 ```js:start
@@ -618,9 +634,7 @@ function showNotification(message, type = 'success') {
   container.appendChild(toast);
 
   setTimeout(() => {
-    toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
+    toast.classList.add('toast-hiding');
     setTimeout(() => toast.remove(), 300);
   }, 3500);
 }
@@ -631,7 +645,9 @@ function initNavigation() {
 
   links.forEach(link => {
     const href = link.getAttribute('href');
-    if (!href) return;
+    if (!href) {
+      return;
+    }
     link.classList.remove('active');
 
     if ((current.endsWith('index.html') || current.endsWith('/') || current === '') && (href === 'index.html' || href === '../index.html')) {
@@ -658,7 +674,9 @@ function updateAuthNav() {
   const authNavBtn = document.getElementById('authNavBtn');
 
   if (currentUser) {
-    if (myBookingsNavItem) myBookingsNavItem.style.display = 'block';
+    if (myBookingsNavItem) {
+      myBookingsNavItem.classList.remove('is-hidden');
+    }
     if (authNavBtn) {
       authNavBtn.textContent = 'Выйти';
       authNavBtn.href = '#';
@@ -668,16 +686,26 @@ function updateAuthNav() {
         showNotification('Вы вышли из системы', 'info');
         const isPages = window.location.pathname.includes('/pages/');
         setTimeout(() => {
-          window.location.href = isPages ? '../index.html' : 'index.html';
+          let targetUrl = 'index.html';
+          if (isPages) {
+            targetUrl = '../index.html';
+          }
+          window.location.href = targetUrl;
         }, 1000);
       };
     }
   } else {
-    if (myBookingsNavItem) myBookingsNavItem.style.display = 'none';
+    if (myBookingsNavItem) {
+      myBookingsNavItem.classList.add('is-hidden');
+    }
     if (authNavBtn) {
       authNavBtn.textContent = 'Войти';
       const isPages = window.location.pathname.includes('/pages/');
-      authNavBtn.href = isPages ? 'login.html' : 'pages/login.html';
+      let loginUrl = 'pages/login.html';
+      if (isPages) {
+        loginUrl = 'login.html';
+      }
+      authNavBtn.href = loginUrl;
       authNavBtn.onclick = null;
     }
   }
@@ -685,7 +713,9 @@ function updateAuthNav() {
 
 function renderCatalog() {
   const container = document.getElementById('catalogContainer');
-  if (!container || typeof OFFICE_ROOMS === 'undefined') return;
+  if (!container) {
+    return;
+  }
 
   container.innerHTML = OFFICE_ROOMS.map(room => `
     <div class="room-card">
@@ -696,7 +726,7 @@ function renderCatalog() {
       </div>
       <div class="card-content">
         <h3 class="card-title">
-          <a href="room-details.html?id=${room.id}" style="text-decoration: none; color: inherit;">${room.title}</a>
+          <a href="room-details.html?id=${room.id}" class="card-title-link">${room.title}</a>
         </h3>
         <ul class="card-equipment">
           ${room.equipment.map(item => `<li>${item}</li>`).join('')}
@@ -715,7 +745,9 @@ function renderCatalog() {
 
 function initRoomDetails() {
   const container = document.getElementById('roomDetailsContainer');
-  if (!container || typeof OFFICE_ROOMS === 'undefined') return;
+  if (!container) {
+    return;
+  }
 
   const urlParams = new URLSearchParams(window.location.search);
   const roomId = urlParams.get('id') || urlParams.get('room') || 'focus-1';
@@ -725,11 +757,16 @@ function initRoomDetails() {
     container.innerHTML = `
       <div class="empty-message">
         <h2>Комната не найдена</h2>
-        <p style="margin: 10px 0 20px 0;">Возможно, ссылка устарела или комната была удалена.</p>
+        <p class="empty-message-text">Возможно, ссылка устарела или комната была удалена.</p>
         <a href="catalog.html" class="btn btn-primary">Вернуться в каталог</a>
       </div>
     `;
     return;
+  }
+
+  let popularBadge = '';
+  if (room.isPopular) {
+    popularBadge = '<span class="room-badge badge-popular">Популярное</span>';
   }
 
   container.innerHTML = `
@@ -746,7 +783,7 @@ function initRoomDetails() {
         <div class="room-badges">
           <span class="room-badge">${room.capacity}</span>
           <span class="room-badge">${room.area}</span>
-          ${room.isPopular ? '<span class="room-badge badge-popular">Популярное</span>' : ''}
+          ${popularBadge}
         </div>
 
         <p class="room-description">${room.description}</p>
@@ -759,8 +796,8 @@ function initRoomDetails() {
         </div>
 
         <div class="room-details-actions">
-          <a href="booking.html?room=${room.id}" class="btn btn-primary" style="padding: 10px 20px; font-size: 15px;">Забронировать эту комнату</a>
-          <a href="catalog.html" class="btn btn-outline" style="padding: 10px 18px; font-size: 15px;">← Назад в каталог</a>
+          <a href="booking.html?room=${room.id}" class="btn btn-primary btn-lg">Забронировать эту комнату</a>
+          <a href="catalog.html" class="btn btn-outline btn-lg">← Назад в каталог</a>
         </div>
       </div>
     </div>
@@ -795,7 +832,7 @@ function initRoomDetails() {
         <ul class="nav-list">
           <li><a href="../index.html" class="nav-link">Главная</a></li>
           <li><a href="catalog.html" class="nav-link">Каталог</a></li>
-          <li id="myBookingsNavItem" style="display: none;"><a href="my-bookings.html" class="nav-link">Мои бронирования</a></li>
+          <li id="myBookingsNavItem" class="is-hidden"><a href="my-bookings.html" class="nav-link">Мои бронирования</a></li>
           <li><a href="login.html" class="nav-link nav-btn active" id="authNavBtn">Войти</a></li>
         </ul>
       </nav>
@@ -820,7 +857,7 @@ function initRoomDetails() {
             <input type="password" id="password" class="form-control" placeholder="12345" required>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Войти</button>
+          <button type="submit" class="btn btn-primary btn-block btn-submit-spaced">Войти</button>
         </form>
       </div>
     </div>

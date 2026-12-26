@@ -170,7 +170,7 @@ export function useProgress(
   const isStepFullyCompleted = useCallback(
     (lessonId: number, stepIdx: number, type?: "theory" | "practice"): boolean => {
       const timerKey = getTimerKey(lessonId, stepIdx);
-      const timerDone = timerDoneSteps.has(timerKey) || getAccumTime(lessonId, stepIdx) >= MIN_SECONDS;
+      const timerDone = timerDoneSteps.has(timerKey) || visitedSteps.has(getVisitedKey(lessonId, stepIdx));
       if (!timerDone) return false;
 
       const targetLesson = lessons.find(l => l.id === lessonId);
@@ -187,7 +187,7 @@ export function useProgress(
       }
       return true;
     },
-    [timerDoneSteps, practiceDone, lessons]
+    [timerDoneSteps, visitedSteps, practiceDone, lessons]
   );
 
   // ── Is all steps of lesson completed → quiz unlocked ─────────────────────

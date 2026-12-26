@@ -24,7 +24,7 @@ type: practice
     </a>
   </div>
   <div class="card-content">
-    <h3 class="card-title"><a href="pages/room-details.html?id=alpha-2" style="text-decoration: none; color: inherit;">Конференц-зал Alpha</a></h3>
+    <h3 class="card-title"><a href="pages/room-details.html?id=alpha-2" class="card-title-link">Конференц-зал Alpha</a></h3>
     <ul class="card-equipment">
       <li>Проектор 4K</li>
       <li>Спикерфон</li>
@@ -51,7 +51,7 @@ type: practice
     </a>
   </div>
   <div class="card-content">
-    <h3 class="card-title"><a href="pages/room-details.html?id=hub-3" style="text-decoration: none; color: inherit;">Опенспейс Hub</a></h3>
+    <h3 class="card-title"><a href="pages/room-details.html?id=hub-3" class="card-title-link">Опенспейс Hub</a></h3>
     <ul class="card-equipment">
       <li>Личный стол</li>
       <li>Wi-Fi</li>
@@ -117,7 +117,7 @@ type: practice
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/room-details.html" style="text-decoration:none;color:inherit;">Мини-офис Focus</a></h3>
+              <h3 class="card-title"><a href="pages/room-details.html" class="card-title-link">Мини-офис Focus</a></h3>
               <ul class="card-equipment">
                 <li>Wi-Fi 500 Мбит/с</li>
                 <li>4K Монитор</li>
@@ -221,7 +221,7 @@ type: practice
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/room-details.html?id=focus-1" style="text-decoration: none; color: inherit;">Мини-офис Focus</a></h3>
+              <h3 class="card-title"><a href="pages/room-details.html?id=focus-1" class="card-title-link">Мини-офис Focus</a></h3>
               <ul class="card-equipment">
                 <li>Wi-Fi 500 Мбит/с</li>
                 <li>4K Монитор</li>
@@ -244,7 +244,7 @@ type: practice
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/room-details.html?id=alpha-2" style="text-decoration: none; color: inherit;">Конференц-зал Alpha</a></h3>
+              <h3 class="card-title"><a href="pages/room-details.html?id=alpha-2" class="card-title-link">Конференц-зал Alpha</a></h3>
               <ul class="card-equipment">
                 <li>Проектор 4K</li>
                 <li>Спикерфон</li>
@@ -267,7 +267,7 @@ type: practice
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/room-details.html?id=hub-3" style="text-decoration: none; color: inherit;">Опенспейс Hub</a></h3>
+              <h3 class="card-title"><a href="pages/room-details.html?id=hub-3" class="card-title-link">Опенспейс Hub</a></h3>
               <ul class="card-equipment">
                 <li>Личный стол</li>
                 <li>Wi-Fi</li>
@@ -617,4 +617,20 @@ body {
   align-items: center;
   gap: 8px;
 }
+
+/* Утилитные классы (без inline style) */
+.is-hidden { display: none; }
+.card-title-link { text-decoration: none; color: inherit; }
+.btn-block { width: 100%; }
+.btn-submit-spaced { margin-top: 10px; }
+.btn-lg { padding: 10px 20px; font-size: 15px; }
+.calc-note { font-size: 12px; color: #666666; }
+.empty-message-text { margin: 10px 0 20px 0; }
+.booking-title { font-size: 16px; margin-bottom: 5px; }
+.booking-meta { font-size: 13px; color: #666666; }
+.booking-summary { text-align: right; }
+.booking-price { font-size: 16px; font-weight: 700; color: #007bff; }
+.booking-status { font-size: 12px; color: #28a745; }
+.toast-hiding { opacity: 0; transform: translateY(10px); transition: opacity 0.3s ease, transform 0.3s ease; }
+.form-alert.is-visible { display: block; }
 ```

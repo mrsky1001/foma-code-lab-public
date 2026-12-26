@@ -38,15 +38,15 @@ JavaScript — третий язык веба (после HTML и CSS). HTML = �
   <header class="header">
     <div class="container header-container">
       <a href="index.html" class="logo">
-        <img src="img/logo.svg" alt="СмартОфис" class="logo-icon" onerror="this.style.display='none'">
+        <img src="img/logo.svg" alt="СмартОфис" class="logo-icon">
         СмартОфис
       </a>
       <nav>
         <ul class="nav-list">
           <li><a href="index.html" class="nav-link">Главная</a></li>
           <li><a href="pages/catalog.html" class="nav-link">Каталог</a></li>
-          <li id="my-bookings-nav" style="display: none;"><a href="pages/my-bookings.html" class="nav-link">Мои бронирования</a></li>
-          <li><a href="pages/login.html" class="nav-link nav-btn" id="auth-nav-btn">Войти</a></li>
+          <li id="myBookingsNavItem" class="is-hidden"><a href="pages/my-bookings.html" class="nav-link">Мои бронирования</a></li>
+          <li><a href="pages/login.html" class="nav-link nav-btn" id="authNavBtn">Войти</a></li>
         </ul>
       </nav>
     </div>
@@ -88,7 +88,7 @@ JavaScript — третий язык веба (после HTML и CSS). HTML = �
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/catalog.html" style="text-decoration: none; color: inherit;">Мини-офис Focus</a></h3>
+              <h3 class="card-title"><a href="pages/catalog.html" class="card-title-link">Мини-офис Focus</a></h3>
               <ul class="card-equipment">
                 <li>Wi-Fi 500 Мбит/с</li>
                 <li>4K Монитор</li>
@@ -110,7 +110,7 @@ JavaScript — третий язык веба (после HTML и CSS). HTML = �
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/catalog.html" style="text-decoration: none; color: inherit;">Конференц-зал Alpha</a></h3>
+              <h3 class="card-title"><a href="pages/catalog.html" class="card-title-link">Конференц-зал Alpha</a></h3>
               <ul class="card-equipment">
                 <li>Проектор 4K</li>
                 <li>Спикерфон</li>
@@ -132,7 +132,7 @@ JavaScript — третий язык веба (после HTML и CSS). HTML = �
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/catalog.html" style="text-decoration: none; color: inherit;">Опенспейс Hub</a></h3>
+              <h3 class="card-title"><a href="pages/catalog.html" class="card-title-link">Опенспейс Hub</a></h3>
               <ul class="card-equipment">
                 <li>Личный стол</li>
                 <li>Wi-Fi</li>
@@ -159,9 +159,9 @@ JavaScript — третий язык веба (после HTML и CSS). HTML = �
     <div class="container footer-container">
       <div class="footer-contacts">
         <p>СмартОфис — умное бронирование</p>
-        <p>Email: <a href="mailto:info@smartofis.ru">info@smartofis.ru</a></p>
+        <p>Email: <a href="mailto:info@smartoffice.ru">info@smartoffice.ru</a></p>
       </div>
-      <p>© 2024 СмартОфис</p>
+      <p>© 2026 СмартОфис. Все права защищены.</p>
     </div>
   </footer>
 </body>
@@ -186,15 +186,15 @@ JavaScript — третий язык веба (после HTML и CSS). HTML = �
   <header class="header">
     <div class="container header-container">
       <a href="index.html" class="logo">
-        <img src="img/logo.svg" alt="СмартОфис" class="logo-icon" onerror="this.style.display='none'">
+        <img src="img/logo.svg" alt="СмартОфис" class="logo-icon">
         СмартОфис
       </a>
       <nav>
         <ul class="nav-list">
           <li><a href="index.html" class="nav-link">Главная</a></li>
           <li><a href="pages/catalog.html" class="nav-link">Каталог</a></li>
-          <li id="my-bookings-nav" style="display: none;"><a href="pages/my-bookings.html" class="nav-link">Мои бронирования</a></li>
-          <li><a href="pages/login.html" class="nav-link nav-btn" id="auth-nav-btn">Войти</a></li>
+          <li id="myBookingsNavItem" class="is-hidden"><a href="pages/my-bookings.html" class="nav-link">Мои бронирования</a></li>
+          <li><a href="pages/login.html" class="nav-link nav-btn" id="authNavBtn">Войти</a></li>
         </ul>
       </nav>
     </div>
@@ -236,7 +236,7 @@ JavaScript — третий язык веба (после HTML и CSS). HTML = �
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/catalog.html" style="text-decoration: none; color: inherit;">Мини-офис Focus</a></h3>
+              <h3 class="card-title"><a href="pages/catalog.html" class="card-title-link">Мини-офис Focus</a></h3>
               <ul class="card-equipment">
                 <li>Wi-Fi 500 Мбит/с</li>
                 <li>4K Монитор</li>
@@ -258,7 +258,7 @@ JavaScript — третий язык веба (после HTML и CSS). HTML = �
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/catalog.html" style="text-decoration: none; color: inherit;">Конференц-зал Alpha</a></h3>
+              <h3 class="card-title"><a href="pages/catalog.html" class="card-title-link">Конференц-зал Alpha</a></h3>
               <ul class="card-equipment">
                 <li>Проектор 4K</li>
                 <li>Спикерфон</li>
@@ -280,7 +280,7 @@ JavaScript — третий язык веба (после HTML и CSS). HTML = �
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/catalog.html" style="text-decoration: none; color: inherit;">Опенспейс Hub</a></h3>
+              <h3 class="card-title"><a href="pages/catalog.html" class="card-title-link">Опенспейс Hub</a></h3>
               <ul class="card-equipment">
                 <li>Личный стол</li>
                 <li>Wi-Fi</li>
@@ -307,9 +307,9 @@ JavaScript — третий язык веба (после HTML и CSS). HTML = �
     <div class="container footer-container">
       <div class="footer-contacts">
         <p>СмартОфис — умное бронирование</p>
-        <p>Email: <a href="mailto:info@smartofis.ru">info@smartofis.ru</a></p>
+        <p>Email: <a href="mailto:info@smartoffice.ru">info@smartoffice.ru</a></p>
       </div>
-      <p>© 2024 СмартОфис</p>
+      <p>© 2026 СмартОфис. Все права защищены.</p>
     </div>
   </footer>
 </body>

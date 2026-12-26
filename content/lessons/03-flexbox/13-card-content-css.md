@@ -46,7 +46,7 @@ type: practice
   <header class="header">
     <div class="container header-container">
       <a href="index.html" class="logo">
-        <img src="img/logo.svg" alt="Логотип" class="logo-icon" onerror="this.style.display='none'">
+        <img src="img/logo.svg" alt="Логотип" class="logo-icon">
         <span>СмартОфис</span>
       </a>
       <nav class="nav">
@@ -97,7 +97,7 @@ type: practice
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/catalog.html" style="text-decoration: none; color: inherit;">Мини-офис Focus</a></h3>
+              <h3 class="card-title"><a href="pages/catalog.html" class="card-title-link">Мини-офис Focus</a></h3>
               <ul class="card-equipment">
                 <li>Wi-Fi 500 Мбит/с</li>
                 <li>4K Монитор</li>
@@ -398,4 +398,20 @@ body {
   font-weight: 700;
   margin-bottom: 10px;
 }
+
+/* Утилитные классы (без inline style) */
+.is-hidden { display: none; }
+.card-title-link { text-decoration: none; color: inherit; }
+.btn-block { width: 100%; }
+.btn-submit-spaced { margin-top: 10px; }
+.btn-lg { padding: 10px 20px; font-size: 15px; }
+.calc-note { font-size: 12px; color: #666666; }
+.empty-message-text { margin: 10px 0 20px 0; }
+.booking-title { font-size: 16px; margin-bottom: 5px; }
+.booking-meta { font-size: 13px; color: #666666; }
+.booking-summary { text-align: right; }
+.booking-price { font-size: 16px; font-weight: 700; color: #007bff; }
+.booking-status { font-size: 12px; color: #28a745; }
+.toast-hiding { opacity: 0; transform: translateY(10px); transition: opacity 0.3s ease, transform 0.3s ease; }
+.form-alert.is-visible { display: block; }
 ```

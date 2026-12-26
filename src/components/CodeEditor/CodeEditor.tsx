@@ -223,7 +223,7 @@ function SingleEditorPane({
       view.destroy();
       viewRef.current = null;
     };
-  }, [tab, theme, wordWrap, isReadOnly, currentLang]);
+  }, [tab, theme, mode, wordWrap, isReadOnly, currentLang, viewOnlyFile?.key, viewOnlyFile?.content]);
 
   // Synchronize document content and solution highlight/scroll atomically
   useEffect(() => {

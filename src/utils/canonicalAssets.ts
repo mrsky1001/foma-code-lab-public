@@ -1,4 +1,1308 @@
 // Canonical CSS and Main JS fallback assets
-export const CANONICAL_CSS = "* {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nbody {\n  font-family: 'Inter', sans-serif;\n  color: #222222;\n  background-color: #ffffff;\n  line-height: 1.5;\n  display: flex;\n  flex-direction: column;\n  min-height: 100vh;\n  min-width: 1200px;\n}\n\n.container {\n  width: 1200px;\n  margin: 0 auto;\n  padding: 0 15px;\n}\n\n/* Шапка сайта */\n.header {\n  border-bottom: 1px solid #dddddd;\n  padding: 18px 0;\n  background-color: #ffffff;\n}\n\n.header-container {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.logo {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  text-decoration: none;\n  color: #222222;\n  font-size: 20px;\n  font-weight: 800;\n  letter-spacing: -0.02em;\n}\n\n.logo-icon {\n  width: 32px;\n  height: 32px;\n}\n\n.nav-list {\n  display: flex;\n  list-style: none;\n  gap: 12px;\n  align-items: center;\n}\n\n.nav-link {\n  text-decoration: none;\n  color: #222222;\n  padding: 8px 14px;\n  border-radius: 4px;\n  font-weight: 500;\n  font-size: 14px;\n}\n\n.nav-link:hover {\n  color: #007bff;\n  background-color: #eaf2ff;\n}\n\n.nav-btn {\n  background-color: #007bff;\n  color: #ffffff;\n  font-weight: 600;\n}\n\n.nav-btn:hover {\n  background-color: #0056b3;\n  color: #ffffff;\n}\n\n/* Основной блок */\n.main {\n  flex: 1;\n  padding: 40px 0;\n}\n\n/* Главный баннер (Hero) */\n.hero-section {\n  padding: 20px 0 50px 0;\n  margin-bottom: 30px;\n}\n\n.hero-title {\n  font-size: 108px;\n  line-height: 0.95;\n  letter-spacing: -0.04em;\n  font-weight: 800;\n  color: #222222;\n  margin-bottom: 25px;\n}\n\n.brand-highlight {\n  color: #007bff;\n}\n\n.hero-bottom {\n  border-top: 2px solid #222222;\n  padding-top: 20px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 40px;\n}\n\n.hero-subtitle {\n  font-size: 17px;\n  line-height: 1.5;\n  color: #555555;\n  max-width: 600px;\n}\n\n.hero-metrics {\n  display: flex;\n  align-items: center;\n  gap: 25px;\n}\n\n.metric-item {\n  display: flex;\n  flex-direction: column;\n}\n\n.metric-val {\n  font-size: 20px;\n  font-weight: 800;\n  color: #007bff;\n  letter-spacing: -0.02em;\n}\n\n.metric-lbl {\n  font-size: 12px;\n  color: #777777;\n  font-weight: 500;\n}\n\n.page-title {\n  font-size: 28px;\n  font-weight: 800;\n  letter-spacing: -0.02em;\n  margin-bottom: 8px;\n  text-align: center;\n}\n\n.page-subtitle {\n  color: #666666;\n  text-align: center;\n  font-size: 15px;\n}\n\n/* Подвал сайта */\n.footer {\n  background-color: #f8f9fa;\n  border-top: 1px solid #dddddd;\n  color: #444444;\n  padding: 25px 0;\n  margin-top: auto;\n}\n\n.footer-container {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.footer-contacts p {\n  font-size: 14px;\n  margin-bottom: 4px;\n}\n\n.footer-contacts a {\n  color: #007bff;\n  text-decoration: none;\n}\n\n/* Всплывающие уведомления (Toast) справа внизу */\n.toast-container {\n  position: fixed;\n  bottom: 24px;\n  right: 24px;\n  z-index: 1000;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  pointer-events: none;\n}\n\n.toast {\n  min-width: 280px;\n  max-width: 380px;\n  padding: 14px 18px;\n  background-color: #222222;\n  color: #ffffff;\n  border-radius: 6px;\n  font-size: 14px;\n  font-weight: 500;\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  animation: toastFadeIn 0.3s ease;\n  pointer-events: auto;\n}\n\n.toast.toast-success {\n  border-left: 4px solid #28a745;\n}\n\n.toast.toast-danger {\n  border-left: 4px solid #dc3545;\n}\n\n.toast.toast-info {\n  border-left: 4px solid #007bff;\n}\n\n@keyframes toastFadeIn {\n  from {\n    opacity: 0;\n    transform: translateY(15px);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n\n/* Кнопки */\n.btn {\n  display: inline-block;\n  padding: 8px 16px;\n  font-size: 14px;\n  font-weight: 600;\n  border-radius: 4px;\n  border: 1px solid transparent;\n  cursor: pointer;\n  text-decoration: none;\n  text-align: center;\n}\n\n.btn-primary {\n  background-color: #007bff;\n  color: #ffffff;\n}\n\n.btn-primary:hover {\n  background-color: #0056b3;\n}\n\n.btn-outline {\n  background-color: transparent;\n  border-color: #007bff;\n  color: #007bff;\n}\n\n.btn-outline:hover {\n  background-color: #007bff;\n  color: #ffffff;\n}\n\n/* Кнопка-иконка (например, «Подробнее») */\n.btn-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 36px;\n  height: 36px;\n  padding: 0;\n  border-radius: 4px;\n  border: 1px solid #007bff;\n  background-color: transparent;\n  color: #007bff;\n  cursor: pointer;\n  text-decoration: none;\n}\n\n.btn-icon:hover {\n  background-color: #eaf2ff;\n  color: #0056b3;\n  border-color: #0056b3;\n}\n\n/* Сетка карточек комнат */\n.rooms-grid {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 20px;\n  margin-top: 30px;\n  margin-bottom: 30px;\n}\n\n.room-card {\n  width: 373px;\n  border: 1px solid #dddddd;\n  border-radius: 6px;\n  overflow: hidden;\n  background-color: #ffffff;\n  display: flex;\n  flex-direction: column;\n}\n\n.card-img-wrap {\n  width: 100%;\n  height: 200px;\n  overflow: hidden;\n  background-color: #f0f4f8;\n}\n\n.card-img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  object-position: center;\n  display: block;\n}\n\n.card-content {\n  padding: 15px;\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n}\n\n.card-title {\n  font-size: 18px;\n  font-weight: 700;\n  margin-bottom: 10px;\n}\n\n.card-equipment {\n  list-style: none;\n  margin-bottom: 15px;\n  flex: 1;\n}\n\n.card-equipment li {\n  font-size: 13px;\n  color: #555555;\n  margin-bottom: 4px;\n}\n\n.card-footer {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  border-top: 1px solid #eeeeee;\n  padding-top: 10px;\n  gap: 10px;\n}\n\n.card-price {\n  font-size: 18px;\n  font-weight: 700;\n  color: #222222;\n}\n\n.card-price span {\n  font-size: 13px;\n  font-weight: 400;\n  color: #666666;\n}\n\n.card-btns {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.center-action {\n  text-align: center;\n  margin-top: 20px;\n}\n\n.nav-link.active {\n  color: #007bff;\n  background-color: #eaf2ff;\n}\n\n/* Страница описания комнаты (room-details.html) */\n.room-details-card {\n  display: flex;\n  gap: 40px;\n  background-color: #ffffff;\n  border: 1px solid #dddddd;\n  border-radius: 8px;\n  padding: 30px;\n  margin-top: 20px;\n}\n\n.room-details-gallery {\n  flex: 1;\n  max-width: 550px;\n  height: 380px;\n  border-radius: 6px;\n  overflow: hidden;\n  background-color: #f0f4f8;\n}\n\n.room-details-img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  display: block;\n}\n\n.room-details-info {\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n}\n\n.room-details-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-start;\n  margin-bottom: 15px;\n  padding-bottom: 15px;\n  border-bottom: 1px solid #eeeeee;\n}\n\n.room-details-title {\n  font-size: 26px;\n  font-weight: 800;\n  color: #222222;\n}\n\n.room-details-price {\n  font-size: 24px;\n  font-weight: 800;\n  color: #007bff;\n}\n\n.room-details-price span {\n  font-size: 14px;\n  font-weight: 400;\n  color: #666666;\n}\n\n.room-badges {\n  display: flex;\n  gap: 10px;\n  margin-bottom: 20px;\n}\n\n.room-badge {\n  display: inline-block;\n  padding: 4px 10px;\n  background-color: #f8f9fa;\n  border: 1px solid #dddddd;\n  border-radius: 4px;\n  font-size: 13px;\n  color: #555555;\n  font-weight: 500;\n}\n\n.room-badge.badge-popular {\n  background-color: #eaf2ff;\n  border-color: #007bff;\n  color: #007bff;\n  font-weight: 600;\n}\n\n.room-description {\n  font-size: 15px;\n  line-height: 1.6;\n  color: #555555;\n  margin-bottom: 25px;\n}\n\n.room-specs {\n  margin-bottom: 30px;\n}\n\n.room-specs h3 {\n  font-size: 16px;\n  font-weight: 700;\n  margin-bottom: 10px;\n}\n\n.room-details-actions {\n  display: flex;\n  gap: 15px;\n  margin-top: auto;\n}\n\n/* Формы регистрации и входа */\n.form-card {\n  max-width: 480px;\n  margin: 30px auto 0 auto;\n  padding: 25px;\n  border: 1px solid #dddddd;\n  border-radius: 6px;\n  background-color: #ffffff;\n}\n\n.form-group {\n  margin-bottom: 15px;\n}\n\n.form-label {\n  display: block;\n  font-size: 14px;\n  font-weight: 600;\n  margin-bottom: 5px;\n}\n\n.form-control {\n  width: 100%;\n  padding: 8px 12px;\n  border: 1px solid #dddddd;\n  border-radius: 4px;\n  font-size: 14px;\n  font-family: inherit;\n}\n\n/* Красная подсветка поля при ошибке валидации */\n.form-control.is-invalid {\n  border-color: #dc3545;\n  background-color: #fff8f8;\n}\n\n.error-text {\n  color: #dc3545;\n  font-size: 12px;\n  margin-top: 4px;\n  display: none;\n}\n\n.form-control.is-invalid + .error-text {\n  display: block;\n}\n\n.form-alert {\n  padding: 10px;\n  border-radius: 4px;\n  margin-bottom: 15px;\n  font-size: 14px;\n  display: none;\n}\n\n.form-alert.alert-danger {\n  background-color: #f8d7da;\n  color: #721c24;\n  border: 1px solid #f5c6cb;\n  display: block;\n}\n\n/* Слайдер на главной */\n.slider-section {\n  margin-bottom: 40px;\n}\n\n.slider {\n  position: relative;\n  width: 100%;\n  height: 400px;\n  margin: 0 auto;\n  overflow: hidden;\n  border-radius: 6px;\n  border: 1px solid #dddddd;\n  background-color: #f8f9fa;\n}\n\n.slide {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  opacity: 0;\n  transition: opacity 0.3s;\n}\n\n.slide.active {\n  opacity: 1;\n}\n\n.slide-img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  object-position: center;\n}\n\n.slider-btn {\n  position: absolute;\n  top: 50%;\n  transform: translateY(-50%);\n  background-color: rgba(0, 0, 0, 0.4);\n  color: #ffffff;\n  border: none;\n  width: 36px;\n  height: 36px;\n  border-radius: 50%;\n  font-size: 20px;\n  cursor: pointer;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.slider-btn:hover {\n  background-color: #007bff;\n}\n\n.slider-prev { left: 15px; }\n.slider-next { right: 15px; }\n\n.slider-dots {\n  position: absolute;\n  bottom: 15px;\n  left: 50%;\n  transform: translateX(-50%);\n  display: flex;\n  gap: 8px;\n}\n\n.dot {\n  width: 10px;\n  height: 10px;\n  border-radius: 50%;\n  background-color: rgba(255, 255, 255, 0.7);\n  cursor: pointer;\n}\n\n.dot.active {\n  background-color: #007bff;\n}\n\n/* Панель поиска и сортировки в каталоге */\n.catalog-toolbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 15px;\n  margin-top: 20px;\n  margin-bottom: 25px;\n  padding: 15px;\n  background-color: #f8f9fa;\n  border: 1px solid #dddddd;\n  border-radius: 6px;\n}\n\n.search-input {\n  flex: 1;\n  padding: 8px 12px;\n  border: 1px solid #dddddd;\n  border-radius: 4px;\n  font-size: 14px;\n  font-family: inherit;\n}\n\n.sort-actions {\n  display: flex;\n  gap: 10px;\n}\n\n/* Калькулятор стоимости на странице бронирования */\n.calc-summary {\n  background-color: #f8f9fa;\n  border: 1px solid #dddddd;\n  padding: 15px;\n  border-radius: 4px;\n  margin: 15px 0;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.calc-total {\n  font-size: 20px;\n  font-weight: 700;\n  color: #007bff;\n}\n\n/* Мои бронирования */\n.bookings-list {\n  display: flex;\n  flex-direction: column;\n  gap: 15px;\n  max-width: 800px;\n  margin: 30px auto 0 auto;\n}\n\n.booking-item {\n  border: 1px solid #dddddd;\n  border-radius: 6px;\n  padding: 15px 20px;\n  background-color: #ffffff;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.empty-message {\n  text-align: center;\n  padding: 30px;\n  color: #666666;\n  border: 1px dashed #dddddd;\n  border-radius: 6px;\n  max-width: 600px;\n  margin: 30px auto 0 auto;\n}\n";
+export const CANONICAL_CSS = `* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-export const CANONICAL_MAIN_JS = "// СмартОфис — Скрипт веб-приложения (Вебинар 9)\ndocument.addEventListener('DOMContentLoaded', () => {\n  initNavigation();\n  initSlider();\n  initCatalogFilters();\n  initBookingCalc();\n  initRoomDetails();\n  initMyBookings();\n  initRegisterForm();\n  initLoginForm();\n});\n\n// Функция всплывающих уведомлений (Toast) справа внизу\nfunction showNotification(message, type = 'success') {\n  let container = document.getElementById('toastContainer');\n  if (!container) {\n    container = document.createElement('div');\n    container.id = 'toastContainer';\n    container.className = 'toast-container';\n    document.body.appendChild(container);\n  }\n\n  const toast = document.createElement('div');\n  toast.className = 'toast toast-' + type;\n  toast.textContent = message;\n\n  container.appendChild(toast);\n\n  setTimeout(() => {\n    toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';\n    toast.style.opacity = '0';\n    toast.style.transform = 'translateY(10px)';\n    setTimeout(() => toast.remove(), 300);\n  }, 3500);\n}\n\nfunction initNavigation() {\n  const links = document.querySelectorAll('.nav-link');\n  const current = window.location.pathname;\n\n  links.forEach(link => {\n    const href = link.getAttribute('href');\n    if (!href) return;\n    link.classList.remove('active');\n\n    if ((current.endsWith('index.html') || current.endsWith('/') || current === '') && (href === 'index.html' || href === '../index.html')) {\n      link.classList.add('active');\n    } else if ((href.includes('catalog.html') || href.includes('room-details.html')) && (current.includes('catalog.html') || current.includes('room-details.html'))) {\n      link.classList.add('active');\n    } else if (href.includes('booking.html') && current.includes('booking.html')) {\n      link.classList.add('active');\n    } else if (href.includes('my-bookings.html') && current.includes('my-bookings.html')) {\n      link.classList.add('active');\n    } else if (href.includes('login.html') && current.includes('login.html')) {\n      link.classList.add('active');\n    } else if (href.includes('register.html') && current.includes('register.html')) {\n      link.classList.add('active');\n    }\n  });\n\n  updateAuthNav();\n}\n\nfunction updateAuthNav() {\n  const currentUser = localStorage.getItem('currentUser');\n  const myBookingsNavItem = document.getElementById('myBookingsNavItem');\n  const authNavBtn = document.getElementById('authNavBtn');\n\n  if (currentUser) {\n    if (myBookingsNavItem) myBookingsNavItem.style.display = 'block';\n    if (authNavBtn) {\n      authNavBtn.textContent = 'Выйти';\n      authNavBtn.href = '#';\n      authNavBtn.onclick = (e) => {\n        e.preventDefault();\n        localStorage.removeItem('currentUser');\n        showNotification('Вы вышли из системы', 'info');\n        const isPages = window.location.pathname.includes('/pages/');\n        setTimeout(() => {\n          window.location.href = isPages ? '../index.html' : 'index.html';\n        }, 1000);\n      };\n    }\n  } else {\n    if (myBookingsNavItem) myBookingsNavItem.style.display = 'none';\n    if (authNavBtn) {\n      authNavBtn.textContent = 'Войти';\n      const isPages = window.location.pathname.includes('/pages/');\n      authNavBtn.href = isPages ? 'login.html' : 'pages/login.html';\n      authNavBtn.onclick = null;\n    }\n  }\n}\n\nfunction initSlider() {\n  const slides = document.querySelectorAll('.slide');\n  const dots = document.querySelectorAll('.dot');\n  const prevBtn = document.querySelector('.slider-prev');\n  const nextBtn = document.querySelector('.slider-next');\n  if (!slides.length) return;\n\n  let currentSlide = 0;\n  let timerId = null;\n\n  function showSlide(index) {\n    if (index >= slides.length) currentSlide = 0;\n    else if (index < 0) currentSlide = slides.length - 1;\n    else currentSlide = index;\n\n    slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));\n    dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));\n  }\n\n  function next() { showSlide(currentSlide + 1); }\n  function prev() { showSlide(currentSlide - 1); }\n\n  function startAuto() {\n    stopAuto();\n    timerId = setInterval(next, 3000);\n  }\n\n  function stopAuto() {\n    if (timerId) clearInterval(timerId);\n  }\n\n  if (nextBtn) nextBtn.addEventListener('click', () => { next(); startAuto(); });\n  if (prevBtn) prevBtn.addEventListener('click', () => { prev(); startAuto(); });\n\n  dots.forEach((dot, idx) => {\n    dot.addEventListener('click', () => {\n      showSlide(idx);\n      startAuto();\n    });\n  });\n\n  startAuto();\n}\n\n\nfunction initCatalogFilters() {\n  const container = document.getElementById('catalogContainer');\n  const searchInput = document.getElementById('searchInput');\n  const sortAscBtn = document.getElementById('sortAsc');\n  const sortDescBtn = document.getElementById('sortDesc');\n  if (!container || typeof OFFICE_ROOMS === 'undefined') return;\n\n  let displayedRooms = [...OFFICE_ROOMS];\n\n  function render(rooms) {\n    if (!rooms.length) {\n      container.innerHTML = '<p class=\"empty-message\">Комнаты не найдены</p>';\n      return;\n    }\n    container.innerHTML = rooms.map(room => `\n      <div class=\"room-card\">\n        <div class=\"card-img-wrap\">\n          <a href=\"room-details.html?id=${room.id}\">\n            <img src=\"${room.image}\" alt=\"${room.title}\" class=\"card-img\" onerror=\"this.src='../img/no-image.svg'\">\n          </a>\n        </div>\n        <div class=\"card-content\">\n          <h3 class=\"card-title\">\n            <a href=\"room-details.html?id=${room.id}\" style=\"text-decoration: none; color: inherit;\">${room.title}</a>\n          </h3>\n          <ul class=\"card-equipment\">\n            ${room.equipment.map(item => `<li>${item}</li>`).join('')}\n          </ul>\n          <div class=\"card-footer\">\n            <div class=\"card-price\">${room.pricePerHour} ₽ <span>/ час</span></div>\n            <div class=\"card-btns\">\n              <a href=\"room-details.html?id=${room.id}\" class=\"btn-icon\" title=\"Подробнее о комнате\" aria-label=\"Подробнее\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path><polyline points=\"15 3 21 3 21 9\"></polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"></line></svg></a>\n              <a href=\"booking.html?room=${room.id}\" class=\"btn btn-primary\">Забронировать</a>\n            </div>\n          </div>\n        </div>\n      </div>\n    `).join('');\n  }\n\n  function applyFilter() {\n    const q = (searchInput ? searchInput.value : '').toLowerCase().trim();\n    displayedRooms = OFFICE_ROOMS.filter(r => r.title.toLowerCase().includes(q));\n    render(displayedRooms);\n  }\n\n  if (searchInput) searchInput.addEventListener('input', applyFilter);\n\n  if (sortAscBtn) {\n    sortAscBtn.addEventListener('click', () => {\n      displayedRooms.sort((a, b) => a.pricePerHour - b.pricePerHour);\n      render(displayedRooms);\n    });\n  }\n\n  if (sortDescBtn) {\n    sortDescBtn.addEventListener('click', () => {\n      displayedRooms.sort((a, b) => b.pricePerHour - a.pricePerHour);\n      render(displayedRooms);\n    });\n  }\n\n  render(displayedRooms);\n}\n\nfunction initBookingCalc() {\n  const form = document.getElementById('bookingForm');\n  if (!form || typeof OFFICE_ROOMS === 'undefined') return;\n\n  // Если пользователь не вошел в систему — перенаправляем на страницу входа\n  const currentUser = localStorage.getItem('currentUser');\n  if (!currentUser) {\n    window.location.href = 'login.html';\n    return;\n  }\n\n  const roomSelect = document.getElementById('roomSelect');\n  const hoursInput = document.getElementById('hoursInput');\n  const pricePerHourSpan = document.getElementById('pricePerHour');\n  const totalPriceSpan = document.getElementById('totalPrice');\n\n  roomSelect.innerHTML = OFFICE_ROOMS.map(r => `\n    <option value=\"${r.id}\" data-price=\"${r.pricePerHour}\">${r.title} (${r.pricePerHour} ₽/час)</option>\n  `).join('');\n\n  const urlParams = new URLSearchParams(window.location.search);\n  const roomId = urlParams.get('room');\n  if (roomId) roomSelect.value = roomId;\n\n  function updatePrice() {\n    const selectedOption = roomSelect.options[roomSelect.selectedIndex];\n    const price = selectedOption ? Number(selectedOption.dataset.price || 0) : 0;\n    const hours = Math.max(1, Number(hoursInput.value || 1));\n    const total = price * hours;\n\n    if (pricePerHourSpan) pricePerHourSpan.textContent = price + ' ₽';\n    if (totalPriceSpan) totalPriceSpan.textContent = total + ' ₽';\n  }\n\n  roomSelect.addEventListener('change', updatePrice);\n  hoursInput.addEventListener('input', updatePrice);\n  updatePrice();\n\n  form.addEventListener('submit', (e) => {\n    e.preventDefault();\n    const appNumber = Math.floor(10000 + Math.random() * 90000);\n    const selectedRoom = OFFICE_ROOMS.find(r => r.id === roomSelect.value);\n    const bookingDate = document.getElementById('bookingDate').value || '2026-09-01';\n    const hours = Math.max(1, Number(hoursInput.value || 1));\n    const total = (selectedRoom ? selectedRoom.pricePerHour : 450) * hours;\n\n    if (typeof MOCK_BOOKINGS !== 'undefined') {\n      MOCK_BOOKINGS.unshift({\n        id: String(appNumber),\n        roomTitle: selectedRoom ? selectedRoom.title : 'Офис',\n        date: bookingDate,\n        hours: hours,\n        totalPrice: total\n      });\n    }\n\n    showNotification('Бронирование создано! Номер заявки: №' + appNumber, 'success');\n    form.reset();\n    setTimeout(() => {\n      window.location.href = 'my-bookings.html';\n    }, 1200);\n  });\n}\n\nfunction initRoomDetails() {\n  const container = document.getElementById('roomDetailsContainer');\n  if (!container || typeof OFFICE_ROOMS === 'undefined') return;\n\n  const urlParams = new URLSearchParams(window.location.search);\n  const roomId = urlParams.get('id') || urlParams.get('room');\n  const room = OFFICE_ROOMS.find(r => r.id === roomId);\n\n  if (!room) {\n    container.innerHTML = `\n      <div class=\"empty-message\">\n        <h2>Комната не найдена</h2>\n        <p style=\"margin: 10px 0 20px 0;\">Возможно, ссылка устарела или комната была удалена.</p>\n        <a href=\"catalog.html\" class=\"btn btn-primary\">Вернуться в каталог</a>\n      </div>\n    `;\n    return;\n  }\n\n  container.innerHTML = `\n    <div class=\"room-details-card\">\n      <div class=\"room-details-gallery\">\n        <img src=\"${room.image}\" alt=\"${room.title}\" class=\"room-details-img\" onerror=\"this.src='../img/no-image.svg'\">\n      </div>\n      <div class=\"room-details-info\">\n        <div class=\"room-details-header\">\n          <h1 class=\"room-details-title\">${room.title}</h1>\n          <div class=\"room-details-price\">${room.pricePerHour} ₽ <span>/ час</span></div>\n        </div>\n\n        <div class=\"room-badges\">\n          <span class=\"room-badge\">${room.capacity}</span>\n          <span class=\"room-badge\">${room.area}</span>\n          ${room.isPopular ? '<span class=\"room-badge badge-popular\">Популярное</span>' : ''}\n        </div>\n\n        <p class=\"room-description\">${room.description}</p>\n\n        <div class=\"room-specs\">\n          <h3>Оснащение и удобства:</h3>\n          <ul class=\"card-equipment\">\n            ${room.equipment.map(item => `<li>${item}</li>`).join('')}\n          </ul>\n        </div>\n\n        <div class=\"room-details-actions\">\n          <a href=\"booking.html?room=${room.id}\" class=\"btn btn-primary\" style=\"padding: 10px 20px; font-size: 15px;\">Забронировать эту комнату</a>\n          <a href=\"catalog.html\" class=\"btn btn-outline\" style=\"padding: 10px 18px; font-size: 15px;\">← Назад в каталог</a>\n        </div>\n      </div>\n    </div>\n  `;\n}\n\nfunction initMyBookings() {\n  const container = document.getElementById('myBookingsList');\n  if (!container || typeof MOCK_BOOKINGS === 'undefined') return;\n\n  // Если пользователь не вошел в систему — перенаправляем на страницу входа\n  const currentUser = localStorage.getItem('currentUser');\n  if (!currentUser) {\n    window.location.href = 'login.html';\n    return;\n  }\n\n  if (!MOCK_BOOKINGS || MOCK_BOOKINGS.length === 0) {\n    container.innerHTML = '<div class=\"empty-message\">У вас пока нет бронирований</div>';\n    return;\n  }\n\n  container.innerHTML = MOCK_BOOKINGS.map(item => `\n    <div class=\"booking-item\">\n      <div>\n        <h3 style=\"font-size: 16px; margin-bottom: 5px;\">${item.roomTitle}</h3>\n        <div style=\"font-size: 13px; color: #666;\">\n          Дата: <strong>${item.date}</strong> | Длительность: <strong>${item.hours} ч.</strong> | Заявка №${item.id}\n        </div>\n      </div>\n      <div style=\"text-align: right;\">\n        <div style=\"font-size: 16px; font-weight: 700; color: #007bff;\">${item.totalPrice} ₽</div>\n        <span style=\"font-size: 12px; color: #28a745;\">Подтверждено</span>\n      </div>\n    </div>\n  `).join('');\n}\n\nfunction initRegisterForm() {\n  const form = document.getElementById('registerForm');\n  if (!form) return;\n\n  form.addEventListener('submit', (e) => {\n    e.preventDefault();\n    let isValid = true;\n    const fields = ['login', 'password', 'confirmPassword', 'fullName', 'email', 'phone'];\n    fields.forEach(id => {\n      const input = document.getElementById(id);\n      if (!input) return;\n      if (!input.value.trim()) {\n        input.classList.add('is-invalid');\n        isValid = false;\n      } else {\n        input.classList.remove('is-invalid');\n      }\n    });\n\n    const pass = document.getElementById('password');\n    const confirm = document.getElementById('confirmPassword');\n    if (pass && confirm && pass.value && confirm.value && pass.value !== confirm.value) {\n      confirm.classList.add('is-invalid');\n      isValid = false;\n    }\n\n    if (isValid) {\n      showNotification('Пользователь зарегистрирован успешно!', 'success');\n      form.reset();\n      setTimeout(() => {\n        window.location.href = 'login.html';\n      }, 1200);\n    }\n  });\n}\n\nfunction initLoginForm() {\n  const form = document.getElementById('loginForm');\n  if (!form) return;\n\n  form.addEventListener('submit', (e) => {\n    e.preventDefault();\n    const login = document.getElementById('login').value.trim();\n    const pass = document.getElementById('password').value.trim();\n    const alertBox = document.getElementById('loginAlert');\n\n    if (login === 'admin' && pass === '12345') {\n      localStorage.setItem('currentUser', login);\n      if (alertBox) alertBox.style.display = 'none';\n      showNotification('Успешный вход в систему!', 'success');\n      setTimeout(() => {\n        window.location.href = 'my-bookings.html';\n      }, 1000);\n    } else {\n      if (alertBox) {\n        alertBox.textContent = 'Неверный логин или пароль';\n        alertBox.className = 'form-alert alert-danger';\n        alertBox.style.display = 'block';\n      }\n      showNotification('Неверный логин или пароль', 'danger');\n    }\n  });\n}\n";
+body {
+  font-family: 'Inter', sans-serif;
+  color: #222222;
+  background-color: #ffffff;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-width: 1200px;
+}
+
+.container {
+  width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Утилитные классы (без inline style в HTML и JS) */
+.is-hidden {
+  display: none;
+}
+
+.card-title-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-submit-spaced {
+  margin-top: 10px;
+}
+
+.btn-lg {
+  padding: 10px 20px;
+  font-size: 15px;
+}
+
+.calc-note {
+  font-size: 12px;
+  color: #666666;
+}
+
+.empty-message-text {
+  margin: 10px 0 20px 0;
+}
+
+.booking-title {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.booking-meta {
+  font-size: 13px;
+  color: #666666;
+}
+
+.booking-summary {
+  text-align: right;
+}
+
+.booking-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #007bff;
+}
+
+.booking-status {
+  font-size: 12px;
+  color: #28a745;
+}
+
+/* Шапка сайта */
+.header {
+  border-bottom: 1px solid #dddddd;
+  padding: 18px 0;
+  background-color: #ffffff;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #222222;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 12px;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #222222;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.nav-link:hover {
+  color: #007bff;
+  background-color: #eaf2ff;
+}
+
+.nav-btn {
+  background-color: #007bff;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.nav-btn:hover {
+  background-color: #0056b3;
+  color: #ffffff;
+}
+
+/* Основной блок */
+.main {
+  flex: 1;
+  padding: 40px 0;
+}
+
+/* Главный баннер (Hero) */
+.hero-section {
+  padding: 20px 0 50px 0;
+  margin-bottom: 30px;
+}
+
+.hero-title {
+  font-size: 108px;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  color: #222222;
+  margin-bottom: 25px;
+}
+
+.brand-highlight {
+  color: #007bff;
+}
+
+.hero-bottom {
+  border-top: 2px solid #222222;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-subtitle {
+  font-size: 17px;
+  line-height: 1.5;
+  color: #555555;
+  max-width: 600px;
+}
+
+.hero-metrics {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: #007bff;
+  letter-spacing: -0.02em;
+}
+
+.metric-lbl {
+  font-size: 12px;
+  color: #777777;
+  font-weight: 500;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.page-subtitle {
+  color: #666666;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* Подвал сайта */
+.footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dddddd;
+  color: #444444;
+  padding: 25px 0;
+  margin-top: auto;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-contacts p {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.footer-contacts a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+/* Всплывающие уведомления (Toast) справа внизу */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  min-width: 280px;
+  max-width: 380px;
+  padding: 14px 18px;
+  background-color: #222222;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toastFadeIn 0.3s ease;
+  pointer-events: auto;
+}
+
+.toast.toast-success {
+  border-left: 4px solid #28a745;
+}
+
+.toast.toast-danger {
+  border-left: 4px solid #dc3545;
+}
+
+.toast.toast-info {
+  border-left: 4px solid #007bff;
+}
+
+.toast.toast-hiding {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+@keyframes toastFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Кнопки */
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: #007bff;
+  color: #007bff;
+}
+
+.btn-outline:hover {
+  background-color: #007bff;
+  color: #ffffff;
+}
+
+/* Кнопка-иконка (например, «Подробнее») */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid #007bff;
+  background-color: transparent;
+  color: #007bff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-icon:hover {
+  background-color: #eaf2ff;
+  color: #0056b3;
+  border-color: #0056b3;
+}
+
+/* Сетка карточек комнат */
+.rooms-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.room-card {
+  width: 373px;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-wrap {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background-color: #f0f4f8;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.card-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.card-equipment {
+  list-style: none;
+  margin-bottom: 15px;
+  flex: 1;
+}
+
+.card-equipment li {
+  font-size: 13px;
+  color: #555555;
+  margin-bottom: 4px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eeeeee;
+  padding-top: 10px;
+  gap: 10px;
+}
+
+.card-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.card-price span {
+  font-size: 13px;
+  font-weight: 400;
+  color: #666666;
+}
+
+.card-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.center-action {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.nav-link.active {
+  color: #007bff;
+  background-color: #eaf2ff;
+}
+
+/* Страница описания комнаты (room-details.html) */
+.room-details-card {
+  display: flex;
+  gap: 40px;
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 30px;
+  margin-top: 20px;
+}
+
+.room-details-gallery {
+  flex: 1;
+  max-width: 550px;
+  height: 380px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #f0f4f8;
+}
+
+.room-details-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.room-details-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.room-details-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #222222;
+}
+
+.room-details-price {
+  font-size: 24px;
+  font-weight: 800;
+  color: #007bff;
+}
+
+.room-details-price span {
+  font-size: 14px;
+  font-weight: 400;
+  color: #666666;
+}
+
+.room-badges {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.room-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background-color: #f8f9fa;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #555555;
+  font-weight: 500;
+}
+
+.room-badge.badge-popular {
+  background-color: #eaf2ff;
+  border-color: #007bff;
+  color: #007bff;
+  font-weight: 600;
+}
+
+.room-description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555555;
+  margin-bottom: 25px;
+}
+
+.room-specs {
+  margin-bottom: 30px;
+}
+
+.room-specs h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.room-details-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: auto;
+}
+
+/* Формы регистрации и входа */
+.form-card {
+  max-width: 480px;
+  margin: 30px auto 0 auto;
+  padding: 25px;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+/* Красная подсветка поля при ошибке валидации */
+.form-control.is-invalid {
+  border-color: #dc3545;
+  background-color: #fff8f8;
+}
+
+.error-text {
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 4px;
+  display: none;
+}
+
+.form-control.is-invalid + .error-text {
+  display: block;
+}
+
+.form-alert {
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  display: none;
+}
+
+.form-alert.is-visible {
+  display: block;
+}
+
+.form-alert.alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  display: block;
+}
+
+/* Слайдер на главной */
+.slider-section {
+  margin-bottom: 40px;
+}
+
+.slider {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid #dddddd;
+  background-color: #f8f9fa;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-btn:hover {
+  background-color: #007bff;
+}
+
+.slider-prev { left: 15px; }
+.slider-next { right: 15px; }
+
+.slider-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.dot.active {
+  background-color: #007bff;
+}
+
+/* Панель поиска и сортировки в каталоге */
+.catalog-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  margin-bottom: 25px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.sort-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Калькулятор стоимости на странице бронирования */
+.calc-summary {
+  background-color: #f8f9fa;
+  border: 1px solid #dddddd;
+  padding: 15px;
+  border-radius: 4px;
+  margin: 15px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.calc-total {
+  font-size: 20px;
+  font-weight: 700;
+  color: #007bff;
+}
+
+/* Мои бронирования */
+.bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 800px;
+  margin: 30px auto 0 auto;
+}
+
+.booking-item {
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  padding: 15px 20px;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 30px;
+  color: #666666;
+  border: 1px dashed #dddddd;
+  border-radius: 6px;
+  max-width: 600px;
+  margin: 30px auto 0 auto;
+}
+`;
+
+export const CANONICAL_MAIN_JS = `// СмартОфис — Скрипт веб-приложения (Вебинар 9)
+document.addEventListener('DOMContentLoaded', () => {
+  initNavigation();
+  initSlider();
+  initCatalogFilters();
+  initBookingCalc();
+  initRoomDetails();
+  initMyBookings();
+  initRegisterForm();
+  initLoginForm();
+});
+
+// Функция всплывающих уведомлений (Toast) справа внизу
+function showNotification(message, type = 'success') {
+  let container = document.getElementById('toastContainer');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+  }
+
+  const toast = document.createElement('div');
+  toast.className = 'toast toast-' + type;
+  toast.textContent = message;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add('toast-hiding');
+    setTimeout(() => {
+      toast.remove();
+    }, 300);
+  }, 3500);
+}
+
+function initNavigation() {
+  const links = document.querySelectorAll('.nav-link');
+  const current = window.location.pathname;
+
+  links.forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href) {
+      return;
+    }
+    link.classList.remove('active');
+
+    const isHomePage = current.endsWith('index.html') || current.endsWith('/') || current === '';
+    const isHomeLink = href === 'index.html' || href === '../index.html';
+    const isCatalogLink = href.includes('catalog.html') || href.includes('room-details.html');
+    const isCatalogPage = current.includes('catalog.html') || current.includes('room-details.html');
+    const isBookingLink = href.includes('booking.html');
+    const isBookingPage = current.includes('booking.html');
+    const isMyBookingsLink = href.includes('my-bookings.html');
+    const isMyBookingsPage = current.includes('my-bookings.html');
+    const isLoginLink = href.includes('login.html');
+    const isLoginPage = current.includes('login.html');
+    const isRegisterLink = href.includes('register.html');
+    const isRegisterPage = current.includes('register.html');
+
+    if (isHomePage && isHomeLink) {
+      link.classList.add('active');
+    } else if (isCatalogLink && isCatalogPage) {
+      link.classList.add('active');
+    } else if (isBookingLink && isBookingPage) {
+      link.classList.add('active');
+    } else if (isMyBookingsLink && isMyBookingsPage) {
+      link.classList.add('active');
+    } else if (isLoginLink && isLoginPage) {
+      link.classList.add('active');
+    } else if (isRegisterLink && isRegisterPage) {
+      link.classList.add('active');
+    }
+  });
+
+  updateAuthNav();
+}
+
+function updateAuthNav() {
+  const currentUser = localStorage.getItem('currentUser');
+  const myBookingsNavItem = document.getElementById('myBookingsNavItem');
+  const authNavBtn = document.getElementById('authNavBtn');
+  const isPages = window.location.pathname.includes('/pages/');
+
+  if (currentUser) {
+    if (myBookingsNavItem) {
+      myBookingsNavItem.classList.remove('is-hidden');
+    }
+    if (authNavBtn) {
+      authNavBtn.textContent = 'Выйти';
+      authNavBtn.href = '#';
+      authNavBtn.onclick = (e) => {
+        e.preventDefault();
+        localStorage.removeItem('currentUser');
+        showNotification('Вы вышли из системы', 'info');
+        let targetUrl = 'index.html';
+        if (isPages) {
+          targetUrl = '../index.html';
+        }
+        setTimeout(() => {
+          window.location.href = targetUrl;
+        }, 1000);
+      };
+    }
+  } else {
+    if (myBookingsNavItem) {
+      myBookingsNavItem.classList.add('is-hidden');
+    }
+    if (authNavBtn) {
+      authNavBtn.textContent = 'Войти';
+      let loginUrl = 'pages/login.html';
+      if (isPages) {
+        loginUrl = 'login.html';
+      }
+      authNavBtn.href = loginUrl;
+      authNavBtn.onclick = null;
+    }
+  }
+}
+
+function initSlider() {
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  const prevBtn = document.querySelector('.slider-prev');
+  const nextBtn = document.querySelector('.slider-next');
+  if (!slides.length) {
+    return;
+  }
+
+  let currentSlide = 0;
+  let timerId = null;
+
+  function showSlide(index) {
+    if (index >= slides.length) {
+      currentSlide = 0;
+    } else if (index < 0) {
+      currentSlide = slides.length - 1;
+    } else {
+      currentSlide = index;
+    }
+
+    slides.forEach((s, i) => {
+      s.classList.toggle('active', i === currentSlide);
+    });
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  function next() {
+    showSlide(currentSlide + 1);
+  }
+
+  function prev() {
+    showSlide(currentSlide - 1);
+  }
+
+  function startAuto() {
+    stopAuto();
+    timerId = setInterval(next, 3000);
+  }
+
+  function stopAuto() {
+    if (timerId) {
+      clearInterval(timerId);
+    }
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      next();
+      startAuto();
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      prev();
+      startAuto();
+    });
+  }
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      showSlide(idx);
+      startAuto();
+    });
+  });
+
+  startAuto();
+}
+
+function initCatalogFilters() {
+  const container = document.getElementById('catalogContainer');
+  const searchInput = document.getElementById('searchInput');
+  const sortAscBtn = document.getElementById('sortAsc');
+  const sortDescBtn = document.getElementById('sortDesc');
+  if (!container) {
+    return;
+  }
+
+  let displayedRooms = [...OFFICE_ROOMS];
+
+  function render(rooms) {
+    if (!rooms.length) {
+      container.innerHTML = '<p class="empty-message">Комнаты не найдены</p>';
+      return;
+    }
+    container.innerHTML = rooms.map(room => {
+      let equipmentHtml = '';
+      room.equipment.forEach(item => {
+        equipmentHtml += '<li>' + item + '</li>';
+      });
+      return \`
+      <div class="room-card">
+        <div class="card-img-wrap">
+          <a href="room-details.html?id=\${room.id}">
+            <img src="\${room.image}" alt="\${room.title}" class="card-img" onerror="this.src='../img/no-image.svg'">
+          </a>
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">
+            <a href="room-details.html?id=\${room.id}" class="card-title-link">\${room.title}</a>
+          </h3>
+          <ul class="card-equipment">
+            \${equipmentHtml}
+          </ul>
+          <div class="card-footer">
+            <div class="card-price">\${room.pricePerHour} ₽ <span>/ час</span></div>
+            <div class="card-btns">
+              <a href="room-details.html?id=\${room.id}" class="btn-icon" title="Подробнее о комнате" aria-label="Подробнее"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+              <a href="booking.html?room=\${room.id}" class="btn btn-primary">Забронировать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    \`;
+    }).join('');
+  }
+
+  function applyFilter() {
+    let q = '';
+    if (searchInput) {
+      q = searchInput.value.toLowerCase().trim();
+    }
+    displayedRooms = OFFICE_ROOMS.filter(r => {
+      return r.title.toLowerCase().includes(q);
+    });
+    render(displayedRooms);
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilter);
+  }
+
+  if (sortAscBtn) {
+    sortAscBtn.addEventListener('click', () => {
+      displayedRooms.sort((a, b) => a.pricePerHour - b.pricePerHour);
+      render(displayedRooms);
+    });
+  }
+
+  if (sortDescBtn) {
+    sortDescBtn.addEventListener('click', () => {
+      displayedRooms.sort((a, b) => b.pricePerHour - a.pricePerHour);
+      render(displayedRooms);
+    });
+  }
+
+  render(displayedRooms);
+}
+
+function initBookingCalc() {
+  const form = document.getElementById('bookingForm');
+  if (!form) {
+    return;
+  }
+
+  // Если пользователь не вошел в систему — перенаправляем на страницу входа
+  const currentUser = localStorage.getItem('currentUser');
+  if (!currentUser) {
+    window.location.href = 'login.html';
+    return;
+  }
+
+  const roomSelect = document.getElementById('roomSelect');
+  const hoursInput = document.getElementById('hoursInput');
+  const pricePerHourSpan = document.getElementById('pricePerHour');
+  const totalPriceSpan = document.getElementById('totalPrice');
+
+  roomSelect.innerHTML = OFFICE_ROOMS.map(r => \`
+    <option value="\${r.id}" data-price="\${r.pricePerHour}">\${r.title} (\${r.pricePerHour} ₽/час)</option>
+  \`).join('');
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const roomId = urlParams.get('room');
+  if (roomId) {
+    roomSelect.value = roomId;
+  }
+
+  function updatePrice() {
+    const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+    let price = 0;
+    if (selectedOption) {
+      price = Number(selectedOption.dataset.price || 0);
+    }
+    const hours = Math.max(1, Number(hoursInput.value || 1));
+    const total = price * hours;
+
+    if (pricePerHourSpan) {
+      pricePerHourSpan.textContent = price + ' ₽';
+    }
+    if (totalPriceSpan) {
+      totalPriceSpan.textContent = total + ' ₽';
+    }
+  }
+
+  roomSelect.addEventListener('change', updatePrice);
+  hoursInput.addEventListener('input', updatePrice);
+  updatePrice();
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const appNumber = Math.floor(10000 + Math.random() * 90000);
+    const selectedRoom = OFFICE_ROOMS.find(r => r.id === roomSelect.value);
+    const bookingDate = document.getElementById('bookingDate').value || '2026-09-01';
+    const hours = Math.max(1, Number(hoursInput.value || 1));
+    let pricePerHour = 450;
+    let roomTitle = 'Офис';
+    if (selectedRoom) {
+      pricePerHour = selectedRoom.pricePerHour;
+      roomTitle = selectedRoom.title;
+    }
+    const total = pricePerHour * hours;
+
+    MOCK_BOOKINGS.unshift({
+      id: String(appNumber),
+      roomTitle: roomTitle,
+      date: bookingDate,
+      hours: hours,
+      totalPrice: total
+    });
+
+    showNotification('Бронирование создано! Номер заявки: №' + appNumber, 'success');
+    form.reset();
+    setTimeout(() => {
+      window.location.href = 'my-bookings.html';
+    }, 1200);
+  });
+}
+
+function initRoomDetails() {
+  const container = document.getElementById('roomDetailsContainer');
+  if (!container) {
+    return;
+  }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const roomId = urlParams.get('id') || urlParams.get('room');
+  const room = OFFICE_ROOMS.find(r => r.id === roomId);
+
+  if (!room) {
+    container.innerHTML = \`
+      <div class="empty-message">
+        <h2>Комната не найдена</h2>
+        <p class="empty-message-text">Возможно, ссылка устарела или комната была удалена.</p>
+        <a href="catalog.html" class="btn btn-primary">Вернуться в каталог</a>
+      </div>
+    \`;
+    return;
+  }
+
+  let popularBadge = '';
+  if (room.isPopular) {
+    popularBadge = '<span class="room-badge badge-popular">Популярное</span>';
+  }
+
+  let equipmentHtml = '';
+  room.equipment.forEach(item => {
+    equipmentHtml += '<li>' + item + '</li>';
+  });
+
+  container.innerHTML = \`
+    <div class="room-details-card">
+      <div class="room-details-gallery">
+        <img src="\${room.image}" alt="\${room.title}" class="room-details-img" onerror="this.src='../img/no-image.svg'">
+      </div>
+      <div class="room-details-info">
+        <div class="room-details-header">
+          <h1 class="room-details-title">\${room.title}</h1>
+          <div class="room-details-price">\${room.pricePerHour} ₽ <span>/ час</span></div>
+        </div>
+
+        <div class="room-badges">
+          <span class="room-badge">\${room.capacity}</span>
+          <span class="room-badge">\${room.area}</span>
+          \${popularBadge}
+        </div>
+
+        <p class="room-description">\${room.description}</p>
+
+        <div class="room-specs">
+          <h3>Оснащение и удобства:</h3>
+          <ul class="card-equipment">
+            \${equipmentHtml}
+          </ul>
+        </div>
+
+        <div class="room-details-actions">
+          <a href="booking.html?room=\${room.id}" class="btn btn-primary btn-lg">Забронировать эту комнату</a>
+          <a href="catalog.html" class="btn btn-outline btn-lg">← Назад в каталог</a>
+        </div>
+      </div>
+    </div>
+  \`;
+}
+
+function initMyBookings() {
+  const container = document.getElementById('myBookingsList');
+  if (!container) {
+    return;
+  }
+
+  // Если пользователь не вошел в систему — перенаправляем на страницу входа
+  const currentUser = localStorage.getItem('currentUser');
+  if (!currentUser) {
+    window.location.href = 'login.html';
+    return;
+  }
+
+  if (!MOCK_BOOKINGS || MOCK_BOOKINGS.length === 0) {
+    container.innerHTML = '<div class="empty-message">У вас пока нет бронирований</div>';
+    return;
+  }
+
+  container.innerHTML = MOCK_BOOKINGS.map(item => \`
+    <div class="booking-item">
+      <div>
+        <h3 class="booking-title">\${item.roomTitle}</h3>
+        <div class="booking-meta">
+          Дата: <strong>\${item.date}</strong> | Длительность: <strong>\${item.hours} ч.</strong> | Заявка №\${item.id}
+        </div>
+      </div>
+      <div class="booking-summary">
+        <div class="booking-price">\${item.totalPrice} ₽</div>
+        <span class="booking-status">Подтверждено</span>
+      </div>
+    </div>
+  \`).join('');
+}
+
+function initRegisterForm() {
+  const form = document.getElementById('registerForm');
+  if (!form) {
+    return;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let isValid = true;
+    const fields = ['login', 'password', 'confirmPassword', 'fullName', 'email', 'phone'];
+    fields.forEach(id => {
+      const input = document.getElementById(id);
+      if (!input) {
+        return;
+      }
+      if (!input.value.trim()) {
+        input.classList.add('is-invalid');
+        isValid = false;
+      } else {
+        input.classList.remove('is-invalid');
+      }
+    });
+
+    const pass = document.getElementById('password');
+    const confirm = document.getElementById('confirmPassword');
+    if (pass && confirm && pass.value && confirm.value && pass.value !== confirm.value) {
+      confirm.classList.add('is-invalid');
+      isValid = false;
+    }
+
+    if (isValid) {
+      showNotification('Пользователь зарегистрирован успешно!', 'success');
+      form.reset();
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 1200);
+    }
+  });
+}
+
+function initLoginForm() {
+  const form = document.getElementById('loginForm');
+  if (!form) {
+    return;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const login = document.getElementById('login').value.trim();
+    const pass = document.getElementById('password').value.trim();
+    const alertBox = document.getElementById('loginAlert');
+
+    if (login === 'admin' && pass === '12345') {
+      localStorage.setItem('currentUser', login);
+      if (alertBox) {
+        alertBox.classList.remove('is-visible', 'alert-danger');
+      }
+      showNotification('Успешный вход в систему!', 'success');
+      setTimeout(() => {
+        window.location.href = 'my-bookings.html';
+      }, 1000);
+    } else {
+      if (alertBox) {
+        alertBox.textContent = 'Неверный логин или пароль';
+        alertBox.className = 'form-alert alert-danger is-visible';
+      }
+      showNotification('Неверный логин или пароль', 'danger');
+    }
+  });
+}
+`;

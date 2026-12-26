@@ -304,36 +304,6 @@ export default function App() {
     return calculateCodeSimilarity(code, step.startCode, step.solutionCode, step.highlight);
   });
 
-  // Re-calculate similarity when step changes or code changes
-  useEffect(() => {
-    const currentKey = `${lesson.id}-${stepIndex}`;
-    const isStepChange = prevStepKeyRef.current !== currentKey;
-    prevStepKeyRef.current = currentKey;
-
-    if (stepHasTask) {
-      if (isShowingSolution) {
-        // While solution panel is open, always show 100% visually
-        setTaskSimilarity(100);
-        return;
-      }
-      // On step change: always recompute. On code change: recompute if not first render.
-      // This eliminates the flash where 0% appears before the correct value settles in.
-      if (isStepChange) {
-        // Step just changed — recompute from freshly loaded code
-        const sim = calculateCodeSimilarity(code, step.startCode, step.solutionCode, step.highlight);
-        setTaskSimilarity(sim);
-        if (sim >= 80) {
-          progress.markStepCompleted(lesson.id, stepIndex);
-          setCheckStatus('success');
-        }
-      }
-      // Code edits are handled in handleCodeChange — no need to duplicate here.
-    } else {
-      setTaskSimilarity(100);
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lesson.id, stepIndex, stepHasTask, isShowingSolution]);
-
   // Check button status: 'idle' | 'success' | 'error'
   const [checkStatus, setCheckStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const errorResetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -345,11 +315,39 @@ export default function App() {
     }
   }, []);
 
-  // Reset check status and timer when switching steps or lessons
+  // Re-calculate similarity and check status when step changes or solution toggles
   useEffect(() => {
-    clearErrorResetTimer();
-    setCheckStatus('idle');
-  }, [lesson.id, stepIndex, clearErrorResetTimer]);
+    const currentKey = `${lesson.id}-${stepIndex}`;
+    const isStepChange = prevStepKeyRef.current !== currentKey;
+    prevStepKeyRef.current = currentKey;
+
+    if (isStepChange) {
+      clearErrorResetTimer();
+    }
+
+    if (stepHasTask) {
+      if (isShowingSolution) {
+        setTaskSimilarity(100);
+        return;
+      }
+      if (isStepChange) {
+        const sim = calculateCodeSimilarity(code, step.startCode, step.solutionCode, step.highlight);
+        setTaskSimilarity(sim);
+        if (sim >= 80) {
+          progress.markStepCompleted(lesson.id, stepIndex);
+          setCheckStatus('success');
+        } else {
+          setCheckStatus('idle');
+        }
+      }
+    } else {
+      setTaskSimilarity(100);
+      if (isStepChange) {
+        setCheckStatus('idle');
+      }
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lesson.id, stepIndex, stepHasTask, isShowingSolution, clearErrorResetTimer]);
 
   // Clean up timer on unmount
   useEffect(() => {
@@ -394,29 +392,18 @@ export default function App() {
   // Handle toggling solution - marks step as done when solution is shown
   const handleToggleSolution = useCallback(() => {
     clearErrorResetTimer();
-    const wasShowing = isShowingSolution;
-    toggleSolution();
-    if (!wasShowing) {
-      // Opening the solution: mark step completed so the Next button unlocks.
-      // Viewing the solution is a valid way to complete a step — the student
-      // is explicitly asking to see the answer, which counts as task completion.
+    const result = toggleSolution();
+    if (result.isShowing) {
       progress.markStepCompleted(lesson.id, stepIndex);
       setCheckStatus('success');
-      setTaskSimilarity(100); // Show 100% while solution is visible
-    } else {
-      // Closing the solution: restore the real similarity from the user's actual code.
-      // userCodeBeforeSolution is still set here (toggleSolution restores it).
-      // We use `code` which will be updated by toggleSolution on this render cycle,
-      // so schedule a microtask to read the restored code after state update.
-      if (stepHasTask) {
-        // After toggleSolution, code will revert to userCodeBeforeSolution.
-        // We read from the saved state before toggle. On next render the useEffect
-        // will not re-run (stepIndex unchanged), so we must set status here.
-        setCheckStatus('idle');
-        setTaskSimilarity(calculateCodeSimilarity(code, step.startCode, step.solutionCode, step.highlight));
-      }
+      setTaskSimilarity(100);
+    } else if (stepHasTask) {
+      const targetCode = result.restoredCode || code;
+      const restoredSim = calculateCodeSimilarity(targetCode, step.startCode, step.solutionCode, step.highlight);
+      setTaskSimilarity(restoredSim);
+      setCheckStatus(restoredSim >= 80 ? 'success' : 'idle');
     }
-  }, [toggleSolution, clearErrorResetTimer, isShowingSolution, progress, lesson.id, stepIndex,
+  }, [toggleSolution, clearErrorResetTimer, progress, lesson.id, stepIndex,
       stepHasTask, code, step.startCode, step.solutionCode, step.highlight]);
 
   const handleSelectLesson = (id: number) => {
@@ -737,7 +724,7 @@ export default function App() {
           )}
         </div>
 
-        {!isMobile && (
+        {!isMobile && !showQuiz && (
           <div
             className={`col-resizer ${activeResizer === 'lesson' ? 'active' : ''}`}
             onMouseDown={handleLessonResizeStart}

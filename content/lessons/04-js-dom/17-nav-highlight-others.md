@@ -42,15 +42,15 @@ updateAuthNav();
   <header class="header">
     <div class="container header-container">
       <a href="index.html" class="logo">
-        <img src="img/logo.svg" alt="СмартОфис" class="logo-icon" onerror="this.style.display='none'">
+        <img src="img/logo.svg" alt="СмартОфис" class="logo-icon">
         СмартОфис
       </a>
       <nav>
         <ul class="nav-list">
           <li><a href="index.html" class="nav-link">Главная</a></li>
           <li><a href="pages/catalog.html" class="nav-link">Каталог</a></li>
-          <li id="my-bookings-nav" style="display: none;"><a href="pages/my-bookings.html" class="nav-link">Мои бронирования</a></li>
-          <li><a href="pages/login.html" class="nav-link nav-btn" id="auth-nav-btn">Войти</a></li>
+          <li id="myBookingsNavItem" class="is-hidden"><a href="pages/my-bookings.html" class="nav-link">Мои бронирования</a></li>
+          <li><a href="pages/login.html" class="nav-link nav-btn" id="authNavBtn">Войти</a></li>
         </ul>
       </nav>
     </div>
@@ -92,7 +92,7 @@ updateAuthNav();
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/catalog.html" style="text-decoration: none; color: inherit;">Мини-офис Focus</a></h3>
+              <h3 class="card-title"><a href="pages/catalog.html" class="card-title-link">Мини-офис Focus</a></h3>
               <ul class="card-equipment">
                 <li>Wi-Fi 500 Мбит/с</li>
                 <li>4K Монитор</li>
@@ -114,7 +114,7 @@ updateAuthNav();
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/catalog.html" style="text-decoration: none; color: inherit;">Конференц-зал Alpha</a></h3>
+              <h3 class="card-title"><a href="pages/catalog.html" class="card-title-link">Конференц-зал Alpha</a></h3>
               <ul class="card-equipment">
                 <li>Проектор 4K</li>
                 <li>Спикерфон</li>
@@ -136,7 +136,7 @@ updateAuthNav();
               </a>
             </div>
             <div class="card-content">
-              <h3 class="card-title"><a href="pages/catalog.html" style="text-decoration: none; color: inherit;">Опенспейс Hub</a></h3>
+              <h3 class="card-title"><a href="pages/catalog.html" class="card-title-link">Опенспейс Hub</a></h3>
               <ul class="card-equipment">
                 <li>Личный стол</li>
                 <li>Wi-Fi</li>
@@ -163,9 +163,9 @@ updateAuthNav();
     <div class="container footer-container">
       <div class="footer-contacts">
         <p>СмартОфис — умное бронирование</p>
-        <p>Email: <a href="mailto:info@smartofis.ru">info@smartofis.ru</a></p>
+        <p>Email: <a href="mailto:info@smartoffice.ru">info@smartoffice.ru</a></p>
       </div>
-      <p>© 2024 СмартОфис</p>
+      <p>© 2026 СмартОфис. Все права защищены.</p>
     </div>
   </footer>
 </body>
@@ -458,6 +458,22 @@ body {
   color: #007bff;
   background-color: #eaf2ff;
 }
+
+/* Утилитные классы (без inline style) */
+.is-hidden { display: none; }
+.card-title-link { text-decoration: none; color: inherit; }
+.btn-block { width: 100%; }
+.btn-submit-spaced { margin-top: 10px; }
+.btn-lg { padding: 10px 20px; font-size: 15px; }
+.calc-note { font-size: 12px; color: #666666; }
+.empty-message-text { margin: 10px 0 20px 0; }
+.booking-title { font-size: 16px; margin-bottom: 5px; }
+.booking-meta { font-size: 13px; color: #666666; }
+.booking-summary { text-align: right; }
+.booking-price { font-size: 16px; font-weight: 700; color: #007bff; }
+.booking-status { font-size: 12px; color: #28a745; }
+.toast-hiding { opacity: 0; transform: translateY(10px); transition: opacity 0.3s ease, transform 0.3s ease; }
+.form-alert.is-visible { display: block; }
 ```
 
 ```js:start
@@ -468,22 +484,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Функция всплывающих уведомлений (Toast) справа внизу
 function showNotification(message, type = 'success') {
-  let container = document.getElementById('toast-container');
+  let container = document.getElementById('toastContainer');
   if (!container) {
     container = document.createElement('div');
-    container.id = 'toast-container';
-    container.style.cssText = 'position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;';
+    container.id = 'toastContainer';
+    container.className = 'toast-container'; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;';
     document.body.appendChild(container);
   }
   const toast = document.createElement('div');
   toast.textContent = message;
-  const colors = { success: '#28a745', error: '#dc3545', info: '#17a2b8' };
-  toast.style.cssText = `background-color: ${colors[type] || colors.success}; color: #fff; padding: 12px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.15); opacity: 1; transform: translateY(0); transition: none;`;
+  toast.className = 'toast toast-' + type; color: #fff; padding: 12px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.15); opacity: 1; transform: translateY(0); transition: none;`;
   container.appendChild(toast);
   setTimeout(() => {
-    toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
+    toast.classList.add('toast-hiding');
     setTimeout(() => toast.remove(), 300);
   }, 3500);
 }
@@ -511,22 +524,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Функция всплывающих уведомлений (Toast) справа внизу
 function showNotification(message, type = 'success') {
-  let container = document.getElementById('toast-container');
+  let container = document.getElementById('toastContainer');
   if (!container) {
     container = document.createElement('div');
-    container.id = 'toast-container';
-    container.style.cssText = 'position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;';
+    container.id = 'toastContainer';
+    container.className = 'toast-container'; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;';
     document.body.appendChild(container);
   }
   const toast = document.createElement('div');
   toast.textContent = message;
-  const colors = { success: '#28a745', error: '#dc3545', info: '#17a2b8' };
-  toast.style.cssText = `background-color: ${colors[type] || colors.success}; color: #fff; padding: 12px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.15); opacity: 1; transform: translateY(0); transition: none;`;
+  toast.className = 'toast toast-' + type; color: #fff; padding: 12px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.15); opacity: 1; transform: translateY(0); transition: none;`;
   container.appendChild(toast);
   setTimeout(() => {
-    toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
+    toast.classList.add('toast-hiding');
     setTimeout(() => toast.remove(), 300);
   }, 3500);
 }

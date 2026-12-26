@@ -334,13 +334,15 @@ export function useLesson() {
     resetSolutionState();
   }, [lessonIndex, stepIndex, resetSolutionState, clearDraft]);
 
-  const toggleSolution = useCallback(() => {
+  const toggleSolution = useCallback((): { isShowing: boolean; restoredCode?: CodeFiles } => {
     if (isShowingSolution) {
       // Hide solution, restore user code
-      setCode(userCodeBeforeSolution || formatCodeFiles({ ...lessons[lessonIndex].steps[stepIndex].startCode }));
+      const restored = userCodeBeforeSolution || formatCodeFiles({ ...lessons[lessonIndex].steps[stepIndex].startCode });
+      setCode(restored);
       setIsShowingSolution(false);
       setUserCodeBeforeSolution(null);
       setSolutionTarget(null);
+      return { isShowing: false, restoredCode: restored };
     } else {
       // Show solution, save current code
       setUserCodeBeforeSolution(code);
@@ -371,6 +373,7 @@ export function useLesson() {
         scrollToLine: primaryRange.scrollToLine,
         timestamp: Date.now(),
       });
+      return { isShowing: true };
     }
   }, [isShowingSolution, code, userCodeBeforeSolution, lessonIndex, stepIndex]);
 

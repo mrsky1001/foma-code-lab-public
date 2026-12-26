@@ -11,7 +11,9 @@ highlight: js
 
 ## Проверки безопасности
 В начале функции мы обязательно найдем контейнер по ID. 
-Затем мы напишем защитную строчку `if (!container || typeof OFFICE_ROOMS === 'undefined') return;`.
+Затем мы напишем защитную строчку `if (!container) {
+    return;
+  }`.
 Она означает: "Если на текущей странице нет контейнера каталога ИЛИ файл с данными почему-то не загрузился — прерви выполнение функции и не выдавай ошибку".
 
 ## 🛠 Задание
@@ -136,7 +138,7 @@ const MOCK_BOOKINGS = [
         <ul class="nav-list">
           <li><a href="../index.html" class="nav-link active">Главная</a></li>
           <li><a href="../pages/catalog.html" class="nav-link">Каталог</a></li>
-          <li id="myBookingsNavItem" style="display: none;"><a href="../pages/my-bookings.html" class="nav-link">Мои бронирования</a></li>
+          <li id="myBookingsNavItem" class="is-hidden"><a href="../pages/my-bookings.html" class="nav-link">Мои бронирования</a></li>
           <li><a href="../pages/login.html" class="nav-link nav-btn" id="authNavBtn">Войти</a></li>
         </ul>
       </nav>
@@ -565,6 +567,22 @@ body {
     transform: translateY(0);
   }
 }
+
+/* Утилитные классы (без inline style) */
+.is-hidden { display: none; }
+.card-title-link { text-decoration: none; color: inherit; }
+.btn-block { width: 100%; }
+.btn-submit-spaced { margin-top: 10px; }
+.btn-lg { padding: 10px 20px; font-size: 15px; }
+.calc-note { font-size: 12px; color: #666666; }
+.empty-message-text { margin: 10px 0 20px 0; }
+.booking-title { font-size: 16px; margin-bottom: 5px; }
+.booking-meta { font-size: 13px; color: #666666; }
+.booking-summary { text-align: right; }
+.booking-price { font-size: 16px; font-weight: 700; color: #007bff; }
+.booking-status { font-size: 12px; color: #28a745; }
+.toast-hiding { opacity: 0; transform: translateY(10px); transition: opacity 0.3s ease, transform 0.3s ease; }
+.form-alert.is-visible { display: block; }
 ```
 
 ```js:start
@@ -589,9 +607,7 @@ function showNotification(message, type = 'success') {
   container.appendChild(toast);
 
   setTimeout(() => {
-    toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
+    toast.classList.add('toast-hiding');
     setTimeout(() => toast.remove(), 300);
   }, 3500);
 }
@@ -602,7 +618,9 @@ function initNavigation() {
 
   links.forEach(link => {
     const href = link.getAttribute('href');
-    if (!href) return;
+    if (!href) {
+      return;
+    }
     link.classList.remove('active');
 
     if ((current.endsWith('index.html') || current.endsWith('/') || current === '') && (href === 'index.html' || href === '../index.html')) {
@@ -629,7 +647,9 @@ function updateAuthNav() {
   const authNavBtn = document.getElementById('authNavBtn');
 
   if (currentUser) {
-    if (myBookingsNavItem) myBookingsNavItem.style.display = 'block';
+    if (myBookingsNavItem) {
+      myBookingsNavItem.classList.remove('is-hidden');
+    }
     if (authNavBtn) {
       authNavBtn.textContent = 'Выйти';
       authNavBtn.href = '#';
@@ -639,16 +659,26 @@ function updateAuthNav() {
         showNotification('Вы вышли из системы', 'info');
         const isPages = window.location.pathname.includes('/pages/');
         setTimeout(() => {
-          window.location.href = isPages ? '../index.html' : 'index.html';
+          let targetUrl = 'index.html';
+          if (isPages) {
+            targetUrl = '../index.html';
+          }
+          window.location.href = targetUrl;
         }, 1000);
       };
     }
   } else {
-    if (myBookingsNavItem) myBookingsNavItem.style.display = 'none';
+    if (myBookingsNavItem) {
+      myBookingsNavItem.classList.add('is-hidden');
+    }
     if (authNavBtn) {
       authNavBtn.textContent = 'Войти';
       const isPages = window.location.pathname.includes('/pages/');
-      authNavBtn.href = isPages ? 'login.html' : 'pages/login.html';
+      let loginUrl = 'pages/login.html';
+      if (isPages) {
+        loginUrl = 'login.html';
+      }
+      authNavBtn.href = loginUrl;
       authNavBtn.onclick = null;
     }
   }
@@ -678,9 +708,7 @@ function showNotification(message, type = 'success') {
   container.appendChild(toast);
 
   setTimeout(() => {
-    toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
+    toast.classList.add('toast-hiding');
     setTimeout(() => toast.remove(), 300);
   }, 3500);
 }
@@ -691,7 +719,9 @@ function initNavigation() {
 
   links.forEach(link => {
     const href = link.getAttribute('href');
-    if (!href) return;
+    if (!href) {
+      return;
+    }
     link.classList.remove('active');
 
     if ((current.endsWith('index.html') || current.endsWith('/') || current === '') && (href === 'index.html' || href === '../index.html')) {
@@ -718,7 +748,9 @@ function updateAuthNav() {
   const authNavBtn = document.getElementById('authNavBtn');
 
   if (currentUser) {
-    if (myBookingsNavItem) myBookingsNavItem.style.display = 'block';
+    if (myBookingsNavItem) {
+      myBookingsNavItem.classList.remove('is-hidden');
+    }
     if (authNavBtn) {
       authNavBtn.textContent = 'Выйти';
       authNavBtn.href = '#';
@@ -728,16 +760,26 @@ function updateAuthNav() {
         showNotification('Вы вышли из системы', 'info');
         const isPages = window.location.pathname.includes('/pages/');
         setTimeout(() => {
-          window.location.href = isPages ? '../index.html' : 'index.html';
+          let targetUrl = 'index.html';
+          if (isPages) {
+            targetUrl = '../index.html';
+          }
+          window.location.href = targetUrl;
         }, 1000);
       };
     }
   } else {
-    if (myBookingsNavItem) myBookingsNavItem.style.display = 'none';
+    if (myBookingsNavItem) {
+      myBookingsNavItem.classList.add('is-hidden');
+    }
     if (authNavBtn) {
       authNavBtn.textContent = 'Войти';
       const isPages = window.location.pathname.includes('/pages/');
-      authNavBtn.href = isPages ? 'login.html' : 'pages/login.html';
+      let loginUrl = 'pages/login.html';
+      if (isPages) {
+        loginUrl = 'login.html';
+      }
+      authNavBtn.href = loginUrl;
       authNavBtn.onclick = null;
     }
   }
@@ -745,6 +787,8 @@ function updateAuthNav() {
 
 function renderCatalog() {
   const container = document.getElementById('catalogContainer');
-  if (!container || typeof OFFICE_ROOMS === 'undefined') return;
+  if (!container) {
+    return;
+  }
 }
 ```

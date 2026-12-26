@@ -92,10 +92,9 @@ for (const file of quizFiles) {
       } else {
         // Check if explanation actually mentions or matches the correct answer
         // Note: explanation usually starts with "Правильный ответ: «...»"
-        const explClean = q.explanation.toLowerCase();
-        const optClean = correctOption.toLowerCase();
-        // Extract first 15 chars of correct option (ignoring HTML tags or punctuation)
-        const optCore = optClean.replace(/<[^>]+>/g, '').replace(/[«»"'`]/g, '').trim().slice(0, 20);
+        const explClean = q.explanation.toLowerCase().replace(/<[^>]+>/g, '').replace(/[«»"'`]/g, '').replace(/\s+/g, ' ');
+        const optClean = correctOption.toLowerCase().replace(/<[^>]+>/g, '').replace(/[«»"'`]/g, '').replace(/\s+/g, ' ').trim();
+        const optCore = optClean.slice(0, 20);
         if (optCore.length > 5 && !explClean.includes(optCore)) {
           warnings.push(`${prefix} Explanation might not match correct answer!\n  Option: "${correctOption}"\n  Explanation: "${q.explanation.slice(0, 100)}..."`);
         }

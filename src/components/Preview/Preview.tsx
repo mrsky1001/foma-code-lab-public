@@ -621,11 +621,16 @@ export const Preview = memo(function Preview({
         .replace(/(?:window\.)?location\.(?:assign|replace)\(([^)]+)\);?/g, 'window.__fomaNavigate($1);')
         .replace(/(?:window\.)?location(?:\.href)?\s*=\s*([^;\r\n]+);?/g, 'window.__fomaNavigate($1);');
     };
+    const isCurrentStepPage = currentHtmlKey === defaultHtmlFile;
+    const isEditingDataJs = stepConfig.jsName === 'data.js' && isCurrentStepPage;
     const sanitizedUserJs = sanitizeNavigation(code.js || '');
-    const sanitizedCanonicalJs = isIsolatedTheory ? '' : sanitizeNavigation(CANONICAL_PROJECT_FILES['main.js'] || '');
+    const sanitizedCanonicalJs = (isIsolatedTheory || isCurrentStepPage)
+      ? ''
+      : sanitizeNavigation(CANONICAL_PROJECT_FILES['main.js'] || '');
 
     const isModuleScript = /(?:^|\n)\s*(?:import|export)\s+/.test(sanitizedUserJs);
-    const userScript = sanitizedUserJs
+    const shouldRunUserJs = isIsolatedTheory || isCurrentStepPage;
+    const userScript = (shouldRunUserJs && sanitizedUserJs)
       ? (isModuleScript
           ? `<script type="module">\n${sanitizedUserJs}\n${CLOSE_SCRIPT}`
           : `<script>\ntry {\n${sanitizedUserJs}\n} catch(e) { window.parent.postMessage({ type: 'foma-runtime-error', msg: String(e) }, '*'); }\n${CLOSE_SCRIPT}`)
@@ -634,7 +639,9 @@ export const Preview = memo(function Preview({
       ? `<script>\ntry {\n${sanitizedCanonicalJs}\n} catch(e) {}\n${CLOSE_SCRIPT}`
       : '';
 
-    const allScripts = `${userScript}\n${canonicalScript}`;
+    const allScripts = isEditingDataJs
+      ? `${userScript}`
+      : (shouldRunUserJs ? userScript : canonicalScript);
 
     if (hasDocType) {
       if (html.includes('</body>')) {
@@ -662,10 +669,14 @@ ${html}
 ${allScripts}
 </body>
 </html>`;
-  }, [code.html, code.css, code.js, zoomLevel, baseHref, currentHtmlKey, currentSearch, allPages, defaultHtmlFile, isIsolatedTheory]);
+  }, [code.html, code.css, code.js, zoomLevel, baseHref, currentHtmlKey, currentSearch, allPages, defaultHtmlFile, isIsolatedTheory, stepConfig.jsName]);
 
   const handleSaveToFolder = async () => {
-    const res = await saveProjectToFolder(code);
+    const res = await saveProjectToFolder(code, `СмартОфис — Проект`, lessonNumber, {
+      htmlFileName: defaultHtmlFile,
+      jsFileName: stepConfig.jsName,
+      isTheory: isIsolatedTheory,
+    });
     if (res.success) {
       setStatusMsg('Сохранено в папку!');
       setTimeout(() => setStatusMsg(null), 3500);
@@ -679,13 +690,20 @@ ${allScripts}
       code,
       lessonNumber,
       stepNumber,
-      stepTitle
+      stepTitle,
+      undefined,
+      {
+        htmlFileName: defaultHtmlFile,
+        jsFileName: stepConfig.jsName,
+        isTheory: isIsolatedTheory,
+      }
     );
     setStatusMsg(`ZIP скачан (${filename})`);
     setTimeout(() => setStatusMsg(null), 3500);
   };
 
   const handleOpenFullscreen = useCallback(() => {
+    const isCurrentStepPage = currentHtmlKey === defaultHtmlFile;
     const playerHtml = generateFullscreenPlayer({
       initialPage: currentHtmlKey,
       initialSearch: currentSearch,
@@ -695,8 +713,8 @@ ${allScripts}
       css: isIsolatedTheory
         ? (code.css || '')
         : (code.css || CANONICAL_PROJECT_FILES['style.css'] || ''),
-      userJs: code.js || '',
-      canonicalJs: isIsolatedTheory ? '' : (CANONICAL_PROJECT_FILES['main.js'] || ''),
+      userJs: (isIsolatedTheory || isCurrentStepPage) ? (code.js || '') : '',
+      canonicalJs: (isIsolatedTheory || isCurrentStepPage) ? '' : (CANONICAL_PROJECT_FILES['main.js'] || ''),
       dataJs: isIsolatedTheory ? '' : (CANONICAL_PROJECT_FILES['data.js'] || ''),
       baseHref,
     });
